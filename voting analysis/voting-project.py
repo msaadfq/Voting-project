@@ -40,3 +40,6 @@ def weclome_age():
         print("Your age is: ", age_in_years, "you cannot continue with this programme.")
 
 weclome_age()
+
+#dictionary to show options
+list_of_options={"1":"",}
