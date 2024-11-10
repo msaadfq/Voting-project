@@ -23,7 +23,11 @@ from datetime import datetime, timedelta
 def weclome_age():
     while True:
         name = input("pls enter ur name: ").upper()
-        print("Hello",name,"Weclome to the voting analysis programme.")
+        if name.isalpha():
+            print("Hello",name,"Weclome to the voting analysis programme.")
+        else:
+            print("Pls enter alphabets only.")
+            
         print("To continue with this programme, you have to be 18 or Above.")
         dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD.")
         birthday =datetime.strptime(dob_input,"%Y-%m-%d")
