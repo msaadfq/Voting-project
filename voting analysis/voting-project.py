@@ -22,14 +22,12 @@ from datetime import datetime, timedelta
 # this function will ask user for their name and age to see if they are 18+
 def weclome_age():
     while True:
-        try:
-            name =input("pls enter ur name: ").isalpha()
-            print("Hello", name, "Weclome to the voting analysis programme.")
-        except ValueError:
-            print("Pls enter alphabets only.")
-            continue
+        name = input("Please enter your name: ")
+        if name.isalpha():
+            print("Hello", name, "Welcome to the voting analysis programme.")
+            break  # Exit the loop if the name is valid
         else:
-            break
+            print("Please enter alphabets only.")
 
     dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD.")
     birthday =datetime.strptime(dob_input,"%Y-%m-%d")
