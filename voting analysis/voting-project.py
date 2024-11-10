@@ -1,14 +1,42 @@
+# import csv
+
+# import pandas as pd
+# def welcome_page():
+#     print("welcome to voting analysis programme")
+
+# welcome_page()
+# # class party:
+# #     def __init__(self):
+# #         with open("FullDataFor2024.csv", "r") as f:
+# #
+
+# df= pd.read_csv("FullDatafor2024.csv")
+# print(df.head())
+
+#starting again
+
 import csv
-
 import pandas as pd
-def welcome_page():
-    print("welcome to voting analysis programme")
+from datetime import datetime, timedelta
 
-welcome_page()
-# class party:
-#     def __init__(self):
-#         with open("FullDataFor2024.csv", "r") as f:
-#
+# this function will ask user for their name and age to see if they are 18+
+def weclome_age():
+    name = input("pls enter ur name: ").upper()
+    print("Hello",name,"Weclome to the voting analysis programme.")
+    print("To continue with this programme, you have to be 18 or Above.")
+    dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD.")
+    birthday =datetime.strptime(dob_input,"%Y-%m-%d")
+    todays_date=datetime.now()
+    age=todays_date - birthday
+    age_in_years=int(age.days /365)
+    data = { "Name":[name],"Age": [age_in_years]}
+    df = pd.DataFrame(data)
+    df.to_csv("name_age.csv",mode="a", index=False)
 
-df= pd.read_csv("FullDatafor2024.csv")
-print(df.head())
+
+    if age_in_years >= 18:
+        print("Your age is: ", age_in_years,", You can continue with this programme.")
+    else:
+        print("Your age is: ", age_in_years, "you cannot continue with this programme.")
+
+weclome_age()
