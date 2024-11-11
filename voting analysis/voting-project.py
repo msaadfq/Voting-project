@@ -1,17 +1,3 @@
-# import csv
-
-# import pandas as pd
-# def welcome_page():
-#     print("welcome to voting analysis programme")
-
-# welcome_page()
-# # class party:
-# #     def __init__(self):
-# #         with open("FullDataFor2024.csv", "r") as f:
-# #
-
-# df= pd.read_csv("FullDatafor2024.csv")
-# print(df.head())
 
 #starting again
 import sys
@@ -19,7 +5,7 @@ import csv
 import pandas as pd
 from datetime import datetime, timedelta
 
-# this function will ask user for their name and age to see if they are 18+
+# this function will ask user for their name and age to see if they are 18 plus
 def weclome_age():
     while True:
         name = input("Please enter your name: ").upper()
@@ -29,12 +15,12 @@ def weclome_age():
         else:
             print("Please enter alphabets only.")
     while True:
-        dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD")
+        dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD.")
         try:
             birthday =datetime.strptime(dob_input,"%Y-%m-%d")
             break
         except ValueError:
-            print("Invalid date format, try again and use the following format: YYYY-MM-DD")
+            print("Invalid date format, try again and use the following format: YYYY-MM-DD.")
     todays_date=datetime.now()
     age=todays_date - birthday
     age_in_years=int(age.days /365)
