@@ -24,9 +24,9 @@ def weclome_age():
     todays_date=datetime.now()
     age=todays_date - birthday
     age_in_years=int(age.days /365)
-    data = { "Name":[name],"Age": [age_in_years]}
+    data = {name,age_in_years}
     df = pd.DataFrame(data)
-    df.to_csv("name_age.csv",mode="a", index=False)
+    df.to_csv("name_age.csv", mode="a",header=["Name","Age"], index=False)
 
     if age_in_years >= 18:
         print("Your age is: ", age_in_years," You can continue with this programme.")
