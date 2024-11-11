@@ -28,15 +28,19 @@ def weclome_age():
             break  # Exit the loop if the name is valid
         else:
             print("Please enter alphabets only.")
-
-    dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD.")
-    birthday =datetime.strptime(dob_input,"%Y-%m-%d")
-    todays_date=datetime.now()
-    age=todays_date - birthday
-    age_in_years=int(age.days /365)
-    data = { "Name":[name],"Age": [age_in_years]}
-    df = pd.DataFrame(data)
-    df.to_csv("name_age.csv",mode="a", index=False)
+    while True:
+        dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD.")
+        try:
+            birthday =datetime.strptime(dob_input,"%Y-%m-%d")
+            break
+        except ValueError:
+            print("Invalid YYYY-MM-DD format, try again")
+        todays_date=datetime.now()
+        age=todays_date - birthday
+        age_in_years=int(age.days /365)
+        data = { "Name":[name],"Age": [age_in_years]}
+        df = pd.DataFrame(data)
+        df.to_csv("name_age.csv",mode="a", index=False)
 
     if age_in_years >= 18:
         print("Your age is: ", age_in_years,", You can continue with this programme.")
