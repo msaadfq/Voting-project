@@ -77,11 +77,29 @@ from datetime import datetime, timedelta
 
 
 
-class Elections:
-    def __init__(self,file_path):
-        try:
-            self.data=pd.read_csv(file_path)
-            print("This is the election results: ")
-        except FileNotFoundError:
-            print("file not found")
-election_data=Elections("FullDataFor2024.csv")
+class Region_based:
+    def __init__(self,file):
+        self.file=file
+
+    def disp_const():
+        print("Region names List:" 
+                "1: East Midlands"
+                "2: East of England"
+                "3: London"
+                "4: North East"
+                "5: North West"
+                "6: Scotland"
+                "6: South East"
+                "7: South West"
+                "8: Wales"
+                "9: West Midlands"
+                "10: Yorkshire and The Humber")
+        user_ans=int(input("Pls enter the Number that corresponds to the region You want to look for constituency: "))
+        if user_ans.is_integer() and user_ans <=10 and user_ans >=1:
+            print("Showing Data: ")
+            break
+        else:
+            print("Pls enter a Number from 1-10 only")
+    disp_const()
+
+
