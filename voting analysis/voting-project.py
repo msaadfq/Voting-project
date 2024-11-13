@@ -77,34 +77,37 @@ from datetime import datetime, timedelta
 
 
 class RegionBased:
-    def __init__(self, file):
+    def __init__(self, file,region):
         self.file = file
 
+    self.region_dict = {
+        1: "East Midlands",
+        2: "East of England",
+        3: "London",
+        4: "North East",
+        5: "North West",
+        6: "Scotland",
+        7: "South East",
+        8: "South West",
+        9: "Wales",
+        10: "Yorkshire and The Humber"
+    }
+
     def disp_const(self):
-        print("Region names List:\n"
-              "1: East Midlands\n"
-              "2: East of England\n"
-              "3: London\n"
-              "4: North East\n"
-              "5: North West\n"
-              "6: Scotland\n"
-              "7: South East\n"
-              "8: South West\n"
-              "9: Wales\n"
-              "10: Yorkshire and The Humber")
-
-        try:
-            user_ans = int(
-                input("Please enter the number corresponding to the region you want to look for constituency: "))
-            if 1 <= user_ans <= 10:
-                print("Showing Data for selected region.")
-                
-                rg_df=pd.read_csv(self.file)
-            else:
-                print("Please enter a number from 1 to 10 only.")
-        except ValueError:
-            print("Invalid input. Please enter a valid number.")
-
+        print("Region names List:")
+        for num, region in self.region_dict.items():
+            print(f"{num}: {region}")
+            try:
+                user_ans = int(
+                    input("Please enter the number corresponding to the region you want to look for constituency: "))
+                if user_ans in self.region_dict:
+                    selected_region = self.region_dict[user_ans]
+                    print(f"Showing data for the selected region: {selected_region}")
+                    # Here you would add your logic to display or process data for the selected region
+                else:
+                    print("Please enter a number from 1 to 10 only.")
+            except ValueError:
+                print("Invalid input. Please enter a valid number.")
 
 
 region_based = RegionBased('FullDataFor2024.csv')
