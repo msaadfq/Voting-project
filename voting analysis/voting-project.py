@@ -76,30 +76,37 @@ from datetime import datetime, timedelta
 #
 
 
+class RegionBased:
+    def __init__(self, file):
+        self.file = file
 
-class Region_based:
-    def __init__(self,file):
-        self.file=file
+    def disp_const(self):
+        print("Region names List:\n"
+              "1: East Midlands\n"
+              "2: East of England\n"
+              "3: London\n"
+              "4: North East\n"
+              "5: North West\n"
+              "6: Scotland\n"
+              "7: South East\n"
+              "8: South West\n"
+              "9: Wales\n"
+              "10: Yorkshire and The Humber")
 
-    def disp_const():
-        print("Region names List:" 
-                "1: East Midlands"
-                "2: East of England"
-                "3: London"
-                "4: North East"
-                "5: North West"
-                "6: Scotland"
-                "6: South East"
-                "7: South West"
-                "8: Wales"
-                "9: West Midlands"
-                "10: Yorkshire and The Humber")
-        user_ans=int(input("Pls enter the Number that corresponds to the region You want to look for constituency: "))
-        if user_ans.is_integer() and user_ans <=10 and user_ans >=1:
-            print("Showing Data: ")
-            break
-        else:
-            print("Pls enter a Number from 1-10 only")
-    disp_const()
+        try:
+            user_ans = int(
+                input("Please enter the number corresponding to the region you want to look for constituency: "))
+            if 1 <= user_ans <= 10:
+                print("Showing Data for selected region.")
+                
+                rg_df=pd.read_csv(self.file)
+            else:
+                print("Please enter a number from 1 to 10 only.")
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
 
+
+
+region_based = RegionBased('FullDataFor2024.csv')
+region_based.disp_const()
 
