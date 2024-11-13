@@ -106,7 +106,8 @@ class RegionBased:
                 selected_region = self.region_dict[user_ans]
                 print(f"Showing data for the selected region: {selected_region}")
                 df=pd.read_csv(self.file)
-                print(df.Constituency name == user_ans)
+                matching_rows = df[df["Constituency name"] == user_ans[region]]
+                print(matching_rows)
 
             else:
                 print("Please enter a number from 1 to 10 only.")
