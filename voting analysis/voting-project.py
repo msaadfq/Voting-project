@@ -76,11 +76,10 @@ from datetime import datetime, timedelta
 #
 
 
-class RegionBased:
-    def __init__(self, file,region):
-        self.file = file
 
-    self.region_dict = {
+class RegionBased:
+    # Define region_dict as a class-level attribute without using `self`
+    region_dict = {
         1: "East Midlands",
         2: "East of England",
         3: "London",
@@ -93,21 +92,26 @@ class RegionBased:
         10: "Yorkshire and The Humber"
     }
 
+    def __init__(self, file):
+        self.file = file
+
     def disp_const(self):
         print("Region names List:")
         for num, region in self.region_dict.items():
             print(f"{num}: {region}")
-            try:
-                user_ans = int(
-                    input("Please enter the number corresponding to the region you want to look for constituency: "))
-                if user_ans in self.region_dict:
-                    selected_region = self.region_dict[user_ans]
-                    print(f"Showing data for the selected region: {selected_region}")
-                    # Here you would add your logic to display or process data for the selected region
-                else:
-                    print("Please enter a number from 1 to 10 only.")
-            except ValueError:
-                print("Invalid input. Please enter a valid number.")
+
+        try:
+            user_ans = int(input("Please enter the number corresponding to the region you want to look for constituency: "))
+            if user_ans in self.region_dict:
+                selected_region = self.region_dict[user_ans]
+                print(f"Showing data for the selected region: {selected_region}")
+                df=pd.read_csv(self.file)
+                print(df.Constituency name == user_ans)
+
+            else:
+                print("Please enter a number from 1 to 10 only.")
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
 
 
 region_based = RegionBased('FullDataFor2024.csv')
