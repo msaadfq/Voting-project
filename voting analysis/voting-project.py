@@ -101,13 +101,17 @@ class RegionBased:
             print(f"{num}: {region}")
 
         try:
-            user_ans = int(input("Please enter the number corresponding to the region you want to look for constituency: "))
+            user_ans = int(
+                input("Please enter the number corresponding to the region you want to look for constituency: "))
             if user_ans in self.region_dict:
                 selected_region = self.region_dict[user_ans]
                 print(f"Showing data for the selected region: {selected_region}")
-                df=pd.read_csv(self.file)
-                matching_rows = df[df["Constituency name"] == user_ans[region]]
+
+
+                df = pd.read_csv(self.file)
+                matching_rows = df[df["Region"] == selected_region]
                 print(matching_rows)
+
 
             else:
                 print("Please enter a number from 1 to 10 only.")
