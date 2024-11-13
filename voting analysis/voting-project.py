@@ -109,7 +109,7 @@ class RegionBased:
                 df = pd.read_csv(self.file)
                 print("Columns in CSV file:", df.columns["Constituency name"])
 
-                if "Region" in df.columns:
+                if "Region" in df.columns["Constituency name"]:
                     matching_rows = df[df["Region"] == selected_region]
                     print(matching_rows)
                 else:
