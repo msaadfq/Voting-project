@@ -49,41 +49,39 @@ from datetime import datetime, timedelta
 #     reader=csv.DictReader(csvfile)
 #     for row in reader:
 #         print(row)
-class Constituency:
-    def __init__(self, name, region, country, type):
-        self.Name = name
-        self.Region = region
-        self.Country = country
-        self.Type = type
-        self.description = {'Constituency name': self.Name, 'Region name': self.Region,
-                            'Constituency type': self.Type,'Country name':self.Country}
+# class Constituency:
+#     def __init__(self, name, region, country, type):
+#         self.Name = name
+#         self.Region = region
+#         self.Country = country
+#         self.Type = type
+#         self.description = {'Constituency name': self.Name, 'Region name': self.Region,
+#                             'Constituency type': self.Type,'Country name':self.Country}
 
 
 
-        options={"1":"Enter Constituency name",
-                 "2":"Enter Region name",
-                 "3":"EnterConstituency type",
-                 "4":"Enter Country name"}
-        print(options)
-        ask_for_num=int(input("Enter a number:"))
-        print(ask_for_num)
-
-        def const():
-            if ask_for_num == "1":
-                const_name=input("Enter Constituency name:").lower()
-                df=pd.read_csv("FullDataFor2024.csv")
-                for row in df:
-                    print(row[const_name])
 
 
-        const()
-Constituency()
 
-        def __str__(self):
-            return self.Name
+#         const()
+# Constituency()
+#
+#         def __str__(self):
+#             return self.Name
+#
+#         # def GetDescription():
+#         #     return description
+#         #
+#         #
+#
 
-        # def GetDescription():
-        #     return description
-        #
-        #
 
+
+class Elections:
+    def __init__(self,file_path):
+        try:
+            self.data=pd.read_csv(file_path)
+            print("This is the election results: ")
+        except FileNotFoundError:
+            print("file not found")
+election_data=Elections("FullDataFor2024.csv")
