@@ -106,11 +106,14 @@ class RegionBased:
             if user_ans in self.region_dict:
                 selected_region = self.region_dict[user_ans]
                 print(f"Showing data for the selected region: {selected_region}")
-
-
                 df = pd.read_csv(self.file)
-                matching_rows = df[df["Region"] == selected_region]
-                print(matching_rows)
+                print("Columns in CSV file:", df.columns["Constituency name"])
+
+                if "Region" in df.columns:
+                    matching_rows = df[df["Region"] == selected_region]
+                    print(matching_rows)
+                else:
+                    print("Error:Region column not found in the file.")
 
 
             else:
