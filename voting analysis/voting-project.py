@@ -98,7 +98,8 @@ class RegionBased:
                 print("Showing Data for selected region.")
 
                 rg_df = pd.read_csv(self.file)
-                print(rg_df)
+                print("First few rows of the file:\n", rg_df.head())
+                
             else:
                 print("Please enter a number from 1 to 10 only.")
 
