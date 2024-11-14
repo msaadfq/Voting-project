@@ -96,10 +96,13 @@ class RegionBased:
                 input("Please enter the number corresponding to the region you want to look for constituency: "))
             if 1 <= user_ans <= 10:
                 print("Showing Data for selected region.")
+                try:
+                    rg_df = pd.read_csv(self.file)
+                    print("CSV file loaded successfully.")
+                    print("First few rows of the file:\n", rg_df.head())
+                except FileNotFoundError:
+                    print(f"Error: The file '{self.file}' was not found.")
 
-                rg_df = pd.read_csv(self.file)
-                print("First few rows of the file:\n", rg_df.head())
-                
             else:
                 print("Please enter a number from 1 to 10 only.")
 
