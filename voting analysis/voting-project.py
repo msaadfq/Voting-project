@@ -77,51 +77,5 @@ from datetime import datetime, timedelta
 
 
 
-class RegionBased:
 
-    region_dict = {
-        1: "East Midlands",
-        2: "East of England",
-        3: "London",
-        4: "North East",
-        5: "North West",
-        6: "Scotland",
-        7: "South East",
-        8: "South West",
-        9: "Wales",
-        10: "Yorkshire and The Humber"
-    }
-
-    def __init__(self, file):
-        self.file = file
-
-    def disp_const(self):
-        print("Region names List:")
-        for num, region in self.region_dict.items():
-            print(f"{num}: {region}")
-
-        try:
-            user_ans = int(
-                input("Please enter the number corresponding to the region you want to look for constituency: "))
-            if user_ans in self.region_dict:
-                selected_region = self.region_dict[user_ans]
-                print(f"Showing data for the selected region: {selected_region}")
-                df = pd.read_csv(self.file)
-                print("Columns in CSV file:", df.columns["Constituency name"])
-
-                if "Region" in df.columns["Constituency name"]:
-                    matching_rows = df[df["Region name"] == selected_region]
-                    print(matching_rows)
-                else:
-                    print("Error:Region column not found in the file.")
-
-
-            else:
-                print("Please enter a number from 1 to 10 only.")
-        except ValueError:
-            print("Invalid input. Please enter a valid number.")
-
-
-region_based = RegionBased('FullDataFor2024.csv')
-region_based.disp_const()
 
