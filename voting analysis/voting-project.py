@@ -102,6 +102,8 @@ class RegionBased:
                     print("First few rows of the file:", rg_df.head())
                 except FileNotFoundError:
                     print(f"Error: The file '{self.file}' was not found.")
+                except Exception as e:
+                    print("An unexpected error occurred while reading the file:", e)
 
             else:
                 print("Please enter a number from 1 to 10 only.")
