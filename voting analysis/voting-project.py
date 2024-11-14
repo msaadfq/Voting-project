@@ -95,4 +95,12 @@ def disp_const(self):
         if 1 <= user_ans <= 10:
             print("Showing Data for selected region.")
 
+            rg_df = pd.read_csv(self.file)
+        else:
+            print("Please enter a number from 1 to 10 only.")
+
+    except ValueError:
+    print("Invalid input. Please enter a valid number.")
+
+
 
