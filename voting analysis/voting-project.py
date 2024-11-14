@@ -99,7 +99,7 @@ class RegionBased:
                 try:
                     rg_df = pd.read_csv(self.file)
                     print("CSV file loaded successfully.")
-                    print("First few rows of the file:\n", rg_df.head())
+                    print("First few rows of the file:", rg_df.head())
                 except FileNotFoundError:
                     print(f"Error: The file '{self.file}' was not found.")
 
