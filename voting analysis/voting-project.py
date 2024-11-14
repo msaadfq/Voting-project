@@ -89,4 +89,10 @@ def disp_const(self):
           "9: Wales\n"
           "10: Yorkshire and The Humber")
 
+    try:
+        user_ans = int(
+            input("Please enter the number corresponding to the region you want to look for constituency: "))
+        if 1 <= user_ans <= 10:
+            print("Showing Data for selected region.")
+
 
