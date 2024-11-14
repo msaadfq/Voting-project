@@ -78,7 +78,7 @@ from datetime import datetime, timedelta
 
 
 class RegionBased:
-    # Define region_dict as a class-level attribute without using `self`
+
     region_dict = {
         1: "East Midlands",
         2: "East of England",
@@ -110,7 +110,7 @@ class RegionBased:
                 print("Columns in CSV file:", df.columns["Constituency name"])
 
                 if "Region" in df.columns["Constituency name"]:
-                    matching_rows = df[df["Region"] == selected_region]
+                    matching_rows = df[df["Region name"] == selected_region]
                     print(matching_rows)
                 else:
                     print("Error:Region column not found in the file.")
