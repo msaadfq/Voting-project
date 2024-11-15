@@ -27,10 +27,14 @@ from datetime import datetime, timedelta
 #     todays_date=datetime.now()
 #     age=todays_date - birthday
 #     age_in_years=int(age.days /365)
-#     header="Name","Age"
-#     info = [[name],[age_in_years]]
+#     info = {"Name":[name],"Age":[age_in_years]}
 #     df = pd.DataFrame(info)
-#     df.to_csv("name_age.csv", mode="a",header=header, index=False)
+#
+#     # if file doesn't exist
+#     # df.to_csv("name_age.csv", mode="w", index=False)
+#
+#     # if file exist
+#     df.to_csv("name_age.csv", mode="a", header=False, index=False)
 #
 #     if age_in_years >= 18:
 #         print("Your age is: ", age_in_years," You can continue with this programme.")
@@ -38,10 +42,7 @@ from datetime import datetime, timedelta
 #         print("Your age is: ", age_in_years," You cannot continue with this programme.")
 #         sys.exit()
 #
-#
-#
 # weclome_age()
-
 
 
 
