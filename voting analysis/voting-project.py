@@ -74,12 +74,9 @@ from datetime import datetime, timedelta
 #         #     return description
 #         #
 #         #
-def loadData():
-    rg_df = pd.read_csv("EditedData.csv")
-    return rg_df
 
 # testing file read
-print(loadData())
+
 
 class RegionBased:
     def __init__(self, file):
@@ -103,15 +100,19 @@ class RegionBased:
                 input("Please enter the number corresponding to the region you want to look for constituency: "))
             if 1 <= user_ans <= 10:
                 print("Showing Data for selected region.")
-                try:
-                    rg_df = loadData()
-                    print("CSV file loaded successfully.")
-                    print("First few rows of the file:", rg_df.head())
+                if user_ans == 1:
+                    df = pd.read_csv(self.file)
+                    rg_east = df[(df["Region name"] == "East MidLands")]
+                    print(rg_east)
+                # try:
+                #     rg_df = pd.read_csv(self.file)
+                #     print("CSV file loaded successfully.")
+                #     print("First few rows of the file:", rg_df.head())
 
-                except FileNotFoundError:
-                    print(f"Error: The file '{self.file}' was not found.")
-                except Exception as e:
-                    print("An unexpected error occurred while reading the file:", e)
+                # except FileNotFoundError:
+                #     print(f"Error: The file '{self.file}' was not found.")
+                # except Exception as e:
+                #     print("An unexpected error occurred while reading the file:", e)
 
             else:
                 print("Please enter a number from 1 to 10 only.")
@@ -119,8 +120,8 @@ class RegionBased:
         except ValueError:
             print("Invalid input. Please enter a valid number.")
 
-# r1 = RegionBased('FullDataFor2024-2.csv')
-# r1.disp_const()
+r1 = RegionBased('EditedData.csv')
+r1.disp_const()
 
 
 
