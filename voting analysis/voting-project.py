@@ -74,7 +74,13 @@ from datetime import datetime, timedelta
 #         #     return description
 #         #
 #         #
-#
+def loadData():
+    rg_df = pd.read_csv("EditedData.csv")
+    return rg_df
+
+# testing file read
+print(loadData())
+
 class RegionBased:
     def __init__(self, file):
         self.file = file
@@ -98,9 +104,10 @@ class RegionBased:
             if 1 <= user_ans <= 10:
                 print("Showing Data for selected region.")
                 try:
-                    rg_df = pd.read_csv(self.file)
+                    rg_df = loadData()
                     print("CSV file loaded successfully.")
                     print("First few rows of the file:", rg_df.head())
+
                 except FileNotFoundError:
                     print(f"Error: The file '{self.file}' was not found.")
                 except Exception as e:
@@ -112,8 +119,9 @@ class RegionBased:
         except ValueError:
             print("Invalid input. Please enter a valid number.")
 
-r1 = RegionBased('FullDataFor2024.csv')
-r1.disp_const()
+# r1 = RegionBased('FullDataFor2024-2.csv')
+# r1.disp_const()
 
 
 
+#test stt
