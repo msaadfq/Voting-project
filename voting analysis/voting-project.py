@@ -102,7 +102,7 @@ class RegionBased:
                 print("Showing Data for selected region.")
                 if user_ans == 1:
                     df = pd.read_csv(self.file)
-                    rg_east = df[(df["Region name"] == "East MidLands")]
+                    rg_east = df[(df["Region name"] == "East Midlands") ][["Constituency name","Region name"]]
                     print(rg_east)
                 # try:
                 #     rg_df = pd.read_csv(self.file)
