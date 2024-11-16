@@ -102,7 +102,7 @@ class RegionBased:
                 print("Showing Data for selected region.")
                 if user_ans == 1:
                     df = pd.read_csv(self.file)
-                    rg_east = df[(df["Region name"] == "East Midlands") ][["Constituency name","Region name"]]
+                    rg_east = df[(df["Region name"] == "East Midlands") ][["Constituency name","Region name","Country name","Constituency type"]]
                     print(rg_east)
                 # try:
                 #     rg_df = pd.read_csv(self.file)
@@ -124,5 +124,5 @@ r1 = RegionBased('EditedData.csv')
 r1.disp_const()
 
 
-
+# "Member gender","Result","First party","Second party","Electorate"	"Valid votes"	"Invalid votes"	"Majority""Member first name","Member surname"
 #test stt
