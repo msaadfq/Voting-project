@@ -104,6 +104,10 @@ class RegionBased:
                     df = pd.read_csv(self.file)
                     rg_east = df[(df["Region name"] == "East Midlands") ][["Constituency name","Region name","Country name","Constituency type"]]
                     print(rg_east)
+                elif user_ans == 2:
+                    df=pd.read_csv(self.file)
+                    rg_est_eng = df[(df["Region name"] == "East of England") ][["Constituency name","Region name","Country name","Constituency type"]]
+                    print(rg_est_eng)
                 # try:
                 #     rg_df = pd.read_csv(self.file)
                 #     print("CSV file loaded successfully.")
@@ -119,6 +123,7 @@ class RegionBased:
 
         except ValueError:
             print("Invalid input. Please enter a valid number.")
+
 
 r1 = RegionBased('EditedData.csv')
 r1.disp_const()
