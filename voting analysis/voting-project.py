@@ -47,7 +47,7 @@ from datetime import datetime, timedelta
 
 # testing file read
 
-def test_func():
+# def test_func():
     # reigion_dictionary = {1: ":East Midlands",
     #                       2: ":East of England",
     #                       3: ": London",
@@ -58,8 +58,8 @@ def test_func():
     #                       8: ": South West",
     #                       9: ": Wales",
     #                       10: ":Yorkshire and The Humber"}
-    for key,rg_name in region_dictionary.items():
-        print(key,rg_name)
+    # for key,rg_name in region_dictionary.items():
+    #     print(key,rg_name)
 # test_func()
 class RegionBased:
 
@@ -84,8 +84,8 @@ class RegionBased:
     try:
         user_input=int(input("Please enter the number corresponding to the region you want to look for constituency: "))
 
-        if user_input in self.region_dictionary:
-            rgn_input=self.region_dictionary[user_input]
+        if user_input in region_dictionary:
+            rgn_input= region_dictionary[user_input]
             print("Data for: ",rgn_input)
             df=pd.read_csv(self.file)
             print(df.columns)
