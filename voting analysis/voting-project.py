@@ -49,54 +49,67 @@ from datetime import datetime, timedelta
 
 
 class RegionBased:
+
+    reigion_dictionary={1: "East Midlands",
+        2: "East of England",
+        3: "London",
+        4: "North East",
+        5: "North West",
+        6: "Scotland",
+        7: "South East",
+        8: "South West",
+        9: "Wales",
+        10: "Yorkshire and The Humber"}
+
     def __init__(self, file):
         self.file = file
+    
 
-    def disp_const(self):
-        print("Region names List:\n"
-              "1: East Midlands\n"
-              "2: East of England\n"
-              "3: London\n"
-              "4: North East\n"
-              "5: North West\n"
-              "6: Scotland\n"
-              "7: South East\n"
-              "8: South West\n"
-              "9: Wales\n"
-              "10: Yorkshire and The Humber")
-
-        try:
-            user_ans = int(
-                input("Please enter the number corresponding to the region you want to look for constituency: "))
-            if 1 <= user_ans <= 10:
-                print("Showing Data for selected region.")
-                if user_ans == 1:
-                    df = pd.read_csv(self.file)
-                    rg_east = df[(df["Region name"] == "East Midlands") ][["Constituency name","Region name","Country name","Constituency type"]]
-                    print(rg_east)
-                elif user_ans == 2:
-                    df=pd.read_csv(self.file)
-                    rg_est_eng = df[(df["Region name"] == "East of England") ][["Constituency name","Region name","Country name","Constituency type"]]
-                    print(rg_est_eng)
-                # try:
-                #     rg_df = pd.read_csv(self.file)
-                #     print("CSV file loaded successfully.")
-                #     print("First few rows of the file:", rg_df.head())
-
-                # except FileNotFoundError:
-                #     print(f"Error: The file '{self.file}' was not found.")
-                # except Exception as e:
-                #     print("An unexpected error occurred while reading the file:", e)
-
-            else:
-                print("Please enter a number from 1 to 10 only.")
-
-        except ValueError:
-            print("Invalid input. Please enter a valid number.")
-
-
-r1 = RegionBased('EditedData.csv')
-r1.disp_const()
+#     def disp_const(self):
+#         print("Region names List:\n"
+#               "1: East Midlands\n"
+#               "2: East of England\n"
+#               "3: London\n"
+#               "4: North East\n"
+#               "5: North West\n"
+#               "6: Scotland\n"
+#               "7: South East\n"
+#               "8: South West\n"
+#               "9: Wales\n"
+#               "10: Yorkshire and The Humber")
+#
+#         try:
+#             user_ans = int(
+#                 input("Please enter the number corresponding to the region you want to look for constituency: "))
+#             if 1 <= user_ans <= 10:
+#                 print("Showing Data for selected region.")
+#                 if user_ans == 1:
+#                     df = pd.read_csv(self.file)
+#                     rg_east = df[(df["Region name"] == "East Midlands") ][["Constituency name","Region name","Country name","Constituency type"]]
+#                     print(rg_east)
+#                 elif user_ans == 2:
+#                     df=pd.read_csv(self.file)
+#                     rg_est_eng = df[(df["Region name"] == "East of England") ][["Constituency name","Region name","Country name","Constituency type"]]
+#                     print(rg_est_eng)
+#                 # try:
+#                 #     rg_df = pd.read_csv(self.file)
+#                 #     print("CSV file loaded successfully.")
+#                 #     print("First few rows of the file:", rg_df.head())
+#
+#                 # except FileNotFoundError:
+#                 #     print(f"Error: The file '{self.file}' was not found.")
+#                 # except Exception as e:
+#                 #     print("An unexpected error occurred while reading the file:", e)
+#
+#             else:
+#                 print("Please enter a number from 1 to 10 only.")
+#
+#         except ValueError:
+#             print("Invalid input. Please enter a valid number.")
+#
+#
+# r1 = RegionBased('EditedData.csv')
+# r1.disp_const()
 
 
 # "Member gender","Result","First party","Second party","Electorate"	"Valid votes"	"Invalid votes"	"Majority""Member first name","Member surname"
