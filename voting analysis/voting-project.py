@@ -63,16 +63,16 @@ from datetime import datetime, timedelta
 # test_func()
 class RegionBased:
 
-    region_dictionary = {1: ":East Midlands",
-                          2: ":East of England",
-                          3: ": London",
-                          4: ": North East",
-                          5: ": North West",
-                          6: ": Scotland",
-                          7: ": South East",
-                          8: ": South West",
-                          9: ": Wales",
-                          10: ":Yorkshire and The Humber"}
+    region_dictionary = {1: "East Midlands",
+                          2: "East of England",
+                          3: "London",
+                          4: "North East",
+                          5: "North West",
+                          6: "Scotland",
+                          7: "South East",
+                          8: "South West",
+                          9: "Wales",
+                          10: "Yorkshire and The Humber"}
     def __init__(self, file):
         self.file = file
 
