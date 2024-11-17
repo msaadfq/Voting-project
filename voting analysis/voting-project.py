@@ -87,6 +87,8 @@ class RegionBased:
         if user_input in self.region_dictionary:
             rgn_input=self.region_dictionary[user_input]
             print("Data for: ",rgn_input)
+            df=pd.read_csv(self.file)
+            print(df.columns)
 
 
 
