@@ -145,8 +145,8 @@ class RegionBased:
 #             print("Invalid input. Please enter a valid number.")
 #
 #
-# r1 = RegionBased('EditedData.csv')
-# r1.disp_const()
+r1 = RegionBased('EditedData.csv')
+r1.disp_consti()
 
 
 # "Member gender","Result","First party","Second party","Electorate"	"Valid votes"	"Invalid votes"	"Majority""Member first name","Member surname"
