@@ -47,7 +47,9 @@ from datetime import datetime, timedelta
 
 # testing file read
 
-
+def test_func():
+    for key,rg_name in reigion_dictionary:
+        print(key,rg_name)
 class RegionBased:
 
     reigion_dictionary={1: "East Midlands",
@@ -63,8 +65,8 @@ class RegionBased:
 
     def __init__(self, file):
         self.file = file
-    for key,rg_name in reigion_dictionary:
-        print(key,rg_name)
+    # for key,rg_name in reigion_dictionary:
+    #     print(key,rg_name)
 
 #     def disp_const(self):
 #         print("Region names List:\n"
