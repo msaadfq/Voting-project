@@ -75,9 +75,14 @@ class RegionBased:
                           10: ":Yorkshire and The Humber"}
     def __init__(self, file):
         self.file = file
-    for key,rg_name in region_dictionary.items():
-        print(key,rg_name)
 
+    def disp_consti(self):
+        print("showing list of regions: ")
+        for key,rg_name in region_dictionary.items():
+            print(key,rg_name)
+
+    try:
+        user_input=int(input("Please enter the number corresponding to the region you want to look for constituency: "))
 #     def disp_const(self):
 #         print("Region names List:\n"
 #               "1: East Midlands\n"
