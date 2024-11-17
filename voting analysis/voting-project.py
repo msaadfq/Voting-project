@@ -63,7 +63,8 @@ class RegionBased:
 
     def __init__(self, file):
         self.file = file
-    
+    for key,rg_name in reigion_dictionary:
+        print(key,rg_name)
 
 #     def disp_const(self):
 #         print("Region names List:\n"
