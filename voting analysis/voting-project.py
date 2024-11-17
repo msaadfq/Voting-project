@@ -77,15 +77,15 @@ class RegionBased:
         self.file = file
 
     def disp_consti(self):
-        print("showing list of regions: ")
-        for key,rg_name in region_dictionary.items():
+        print("Showing list of regions: ")
+        for key,rg_name in self.region_dictionary.items():
             print(key,rg_name)
 
         try:
             user_input=int(input("Please enter the number corresponding to the region you want to look for constituency: "))
 
-            if user_input in region_dictionary:
-                rgn_input= region_dictionary[user_input]
+            if user_input in self.region_dictionary:
+                rgn_input= self.region_dictionary[user_input]
                 print("Data for: ",rgn_input)
                 df=pd.read_csv(self.file)
                 print(df.columns)
