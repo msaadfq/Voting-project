@@ -48,7 +48,22 @@ from datetime import datetime, timedelta
 # testing file read
 
 def test_func():
-    reigion_dictionary = {1: ":East Midlands",
+    # reigion_dictionary = {1: ":East Midlands",
+    #                       2: ":East of England",
+    #                       3: ": London",
+    #                       4: ": North East",
+    #                       5: ": North West",
+    #                       6: ": Scotland",
+    #                       7: ": South East",
+    #                       8: ": South West",
+    #                       9: ": Wales",
+    #                       10: ":Yorkshire and The Humber"}
+    for key,rg_name in region_dictionary.items():
+        print(key,rg_name)
+# test_func()
+class RegionBased:
+
+    region_dictionary = {1: ":East Midlands",
                           2: ":East of England",
                           3: ": London",
                           4: ": North East",
@@ -58,26 +73,10 @@ def test_func():
                           8: ": South West",
                           9: ": Wales",
                           10: ":Yorkshire and The Humber"}
-    for key,rg_name in reigion_dictionary.items():
+    def __init__(self, file):
+        self.file = file
+    for key,rg_name in region_dictionary.items():
         print(key,rg_name)
-test_func()
-# class RegionBased:
-#
-#     reigion_dictionary={1: "East Midlands",
-#         2: "East of England",
-#         3: "London",
-#         4: "North East",
-#         5: "North West",
-#         6: "Scotland",
-#         7: "South East",
-#         8: "South West",
-#         9: "Wales",
-#         10: "Yorkshire and The Humber"}
-
-    # def __init__(self, file):
-    #     self.file = file
-    # for key,rg_name in reigion_dictionary:
-    #     print(key,rg_name)
 
 #     def disp_const(self):
 #         print("Region names List:\n"
