@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 
 
 # this function will ask user for their name and age to see if they are 18 plus
-# def weclome_age():
+# def welcome_age():
 #     while True:
 #         name = input("Please enter your name: ").upper()
 #         if name.isalpha():
@@ -42,38 +42,8 @@ from datetime import datetime, timedelta
 #         print("Your age is: ", age_in_years," You cannot continue with this programme.")
 #         sys.exit()
 #
-# weclome_age()
+# welcome_age()
 
-
-
-# with open('FullDataFor2024.csv', newline='') as csvfile:
-#     reader=csv.DictReader(csvfile)
-#     for row in reader:
-#         print(row)
-# class Constituency:
-#     def __init__(self, name, region, country, type):
-#         self.Name = name
-#         self.Region = region
-#         self.Country = country
-#         self.Type = type
-#         self.description = {'Constituency name': self.Name, 'Region name': self.Region,
-#                             'Constituency type': self.Type,'Country name':self.Country}
-
-
-
-
-
-
-#         const()
-# Constituency()
-#
-#         def __str__(self):
-#             return self.Name
-#
-#         # def GetDescription():
-#         #     return description
-#         #
-#         #
 
 # testing file read
 
