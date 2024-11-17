@@ -83,6 +83,14 @@ class RegionBased:
 
     try:
         user_input=int(input("Please enter the number corresponding to the region you want to look for constituency: "))
+
+        if user_input in self.region_dictionary:
+            rgn_input=self.region_dictionary[user_input]
+            print("Data for: ",rgn_input)
+
+
+
+
 #     def disp_const(self):
 #         print("Region names List:\n"
 #               "1: East Midlands\n"
