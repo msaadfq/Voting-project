@@ -94,7 +94,9 @@ class RegionBased:
             else:
                 print("not found")
         else:
-            
+            print("Enter a valid number from 1-10")
+    except ValueError:
+        print("Invalid input")
 
 
 
