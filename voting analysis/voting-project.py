@@ -89,6 +89,13 @@ class RegionBased:
             print("Data for: ",rgn_input)
             df=pd.read_csv(self.file)
             print(df.columns)
+            if "Region name" in df.columns
+                print(df[df["Region name"] == rgn_input])
+            else:
+                print("not found")
+        else:
+            
+
 
 
 
