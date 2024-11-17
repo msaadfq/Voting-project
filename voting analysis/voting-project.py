@@ -90,7 +90,7 @@ class RegionBased:
                 df=pd.read_csv(self.file)
                 print(df.columns)
                 if "Region name" in df.columns:
-                    print(df[df["Region name"] == rgn_input])
+                    print(df[df["Region name"] == rgn_input][["Constituency name","Region name","Country name","Constituency type"]])
                 else:
                     print("not found")
             else:
