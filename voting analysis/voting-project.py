@@ -171,16 +171,21 @@ def mp():
         15: "UUP"
     }
 
-    num_mps=0
     for key,partyname in parties_dict.items():
         print(key,partyname)
     try:
         ask_user=int(input("Pls enter the corresponding number to the party to see the number of Mps: "))
         if ask_user in parties_dict:
             user_ans= parties_dict[ask_user]
+            column_name= "First party"
             df=pd.read_csv("EditedData.csv")
-            counter=df[user_ans].value_counts()
-            print(counter)
+            if column_name in df.columns:
+                counter = df[column_name].value_counts()
+                count=counter.get(user_ans)
+                print("the number of mps is: ", count)
+            else:
+                print("party not found")
+
         else:
             print("enter a valid number")
     except ValueError:
