@@ -175,10 +175,18 @@ def mp():
     for key,partyname in parties_dict.items():
         print(key,partyname)
     try:
-        ask_user="Pls enter the corresponding number to the party to see the number of Mps: "
+        ask_user=int(input("Pls enter the corresponding number to the party to see the number of Mps: "))
         if ask_user in parties_dict:
             user_ans= parties_dict[ask_user]
-            num_mps =+ 1
+            df=pd.read_csv("EditedData.csv")
+            counter=df[user_ans].value_counts()
+            print(counter)
+        else:
+            print("enter a valid number")
+    except ValueError:
+        print("Invalid input")
+
+
 
 
 mp()
