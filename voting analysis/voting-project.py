@@ -61,43 +61,43 @@ from datetime import datetime, timedelta
     # for key,rg_name in region_dictionary.items():
     #     print(key,rg_name)
 # test_func()
-class RegionBased:
+#class RegionBased:
 
-    region_dictionary = { 1: "East Midlands",
-                          2: "East of England",
-                          3: "London",
-                          4: "North East",
-                          5: "North West",
-                          6: "Scotland",
-                          7: "South East",
-                          8: "South West",
-                          9: "Wales",
-                          10: "Yorkshire and The Humber"}
-    def __init__(self, file):
-        self.file = file
+#     region_dictionary = { 1: "East Midlands",
+#                           2: "East of England",
+#                           3: "London",
+#                           4: "North East",
+#                           5: "North West",
+#                           6: "Scotland",
+#                           7: "South East",
+#                           8: "South West",
+#                           9: "Wales",
+#                           10: "Yorkshire and The Humber"}
+#     def __init__(self, file):
+#         self.file = file
 
-    def disp_consti(self):
-        print("Showing list of regions: ")
-        for key,rg_name in self.region_dictionary.items():
-            print(key,rg_name)
+#     def disp_consti(self):
+#         print("Showing list of regions: ")
+#         for key,rg_name in self.region_dictionary.items():
+#             print(key,rg_name)
 
-        try:
-            user_input=int(input("Please enter the number corresponding to the region you want to look for constituency: "))
+#         try:
+#             user_input=int(input("Please enter the number corresponding to the region you want to look for constituency: "))
 
-            if user_input in self.region_dictionary:
-                rgn_input= self.region_dictionary[user_input]
-                print("Data for: ",rgn_input)
-                df=pd.read_csv(self.file)
-                print(df.columns)
-                if "Region name" in df.columns:
-                    print(df[df["Region name"] == rgn_input][["Constituency name","Region name","Country name","Constituency type"]])
-                else:
-                    print("not found")
-            else:
-                print("Enter a valid number from 1-10")
-        except ValueError:
-            print("Invalid input")
-#git statment 2
+#             if user_input in self.region_dictionary:
+#                 rgn_input= self.region_dictionary[user_input]
+#                 print("Data for: ",rgn_input)
+#                 df=pd.read_csv(self.file)
+#                 print(df.columns)
+#                 if "Region name" in df.columns:
+#                     print(df[df["Region name"] == rgn_input][["Constituency name","Region name","Country name","Constituency type"]])
+#                 else:
+#                     print("not found")
+#             else:
+#                 print("Enter a valid number from 1-10")
+#         except ValueError:
+#             print("Invalid input")
+# #git statment 2
 
 
 
@@ -164,7 +164,7 @@ def mp():
         "PC": "Plaid Cymru",
         "RUK": "Reform UK",
         "SDLP": "Social Democratic and Labour Party",
-        "SF": "Sinn Féin",
+        "SF": "Sinn Fein",
         "SNP": "Scottish National Party",
         "Spk": "Speaker",
         "TUV": "Traditional Unionist Voice",
@@ -172,7 +172,8 @@ def mp():
     }
 
     num_mps=0
-    for key,partyname in parties_dict.items()
+    for key,partyname in parties_dict.items():
         print(key,partyname)
+        
 
 mp()
