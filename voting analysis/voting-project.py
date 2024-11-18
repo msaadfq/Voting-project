@@ -176,5 +176,9 @@ def mp():
         print(key,partyname)
     try:
         ask_user="Pls enter the corresponding number to the party to see the number of Mps: "
+        if ask_user in parties_dict:
+            user_ans= parties_dict[ask_user]
+            num_mps =+ 1
+
 
 mp()
