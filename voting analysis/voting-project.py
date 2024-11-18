@@ -154,26 +154,27 @@ from datetime import datetime, timedelta
 
 def mp():
     parties_dict = {
-        "APNI": "Alliance Party of Northern Ireland",
-        "Con": "Conservative Party",
-        "DUP": "Democratic Unionist Party",
-        "Green": "Green Party",
-        "Ind": "Independent",
-        "Lab": "Labour Party",
-        "LD": "Liberal Democrats",
-        "PC": "Plaid Cymru",
-        "RUK": "Reform UK",
-        "SDLP": "Social Democratic and Labour Party",
-        "SF": "Sinn Fein",
-        "SNP": "Scottish National Party",
-        "Spk": "Speaker",
-        "TUV": "Traditional Unionist Voice",
-        "UUP": "Ulster Unionist Party"
+        1: "APNI",
+        2: "Con",
+        3: "DUP",
+        4: "Green",
+        5: "Ind",
+        6: "Lab",
+        7: "LD",
+        8: "PC",
+        9: "RUK",
+        10: "SDLP",
+        11: "SF",
+        12: "SNP",
+        13: "Spk",
+        14: "TUV",
+        15: "UUP"
     }
 
     num_mps=0
     for key,partyname in parties_dict.items():
         print(key,partyname)
-        
+    try:
+        ask_user="Pls enter the corresponding number to the party to see the number of Mps: "
 
 mp()
