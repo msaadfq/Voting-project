@@ -152,7 +152,7 @@ class RegionBased:
 # "Member gender","Result","First party","Second party","Electorate"	"Valid votes"	"Invalid votes"	"Majority""Member first name","Member surname"
 #test stt
 
-def mp_count():
+def mp():
     parties_dict = {
         "APNI": "Alliance Party of Northern Ireland",
         "Con": "Conservative Party",
@@ -171,4 +171,8 @@ def mp_count():
         "UUP": "Ulster Unionist Party"
     }
 
+    num_mps=0
+    for key,partyname in parties_dict.items()
+        print(key,partyname)
 
+mp()
