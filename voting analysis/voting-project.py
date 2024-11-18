@@ -63,7 +63,7 @@ from datetime import datetime, timedelta
 # test_func()
 class RegionBased:
 
-    region_dictionary = {1: "East Midlands",
+    region_dictionary = { 1: "East Midlands",
                           2: "East of England",
                           3: "London",
                           4: "North East",
@@ -145,9 +145,30 @@ class RegionBased:
 #             print("Invalid input. Please enter a valid number.")
 #
 #
-r1 = RegionBased('EditedData.csv')
-r1.disp_consti()
+# r1 = RegionBased('EditedData.csv')
+# r1.disp_consti()
 
 
 # "Member gender","Result","First party","Second party","Electorate"	"Valid votes"	"Invalid votes"	"Majority""Member first name","Member surname"
 #test stt
+
+def mp_count():
+    parties_dict = {
+        "APNI": "Alliance Party of Northern Ireland",
+        "Con": "Conservative Party",
+        "DUP": "Democratic Unionist Party",
+        "Green": "Green Party",
+        "Ind": "Independent",
+        "Lab": "Labour Party",
+        "LD": "Liberal Democrats",
+        "PC": "Plaid Cymru",
+        "RUK": "Reform UK",
+        "SDLP": "Social Democratic and Labour Party",
+        "SF": "Sinn Féin",
+        "SNP": "Scottish National Party",
+        "Spk": "Speaker",
+        "TUV": "Traditional Unionist Voice",
+        "UUP": "Ulster Unionist Party"
+    }
+
+
