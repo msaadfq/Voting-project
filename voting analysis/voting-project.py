@@ -194,7 +194,7 @@ class Party:
         for key,partyname in Party.parties_dict.items():
             print(key,partyname)
         try:
-            user_input=int(input("Enter the corresponding number to party foe which you want to see the number of votes: "))
+            user_input=int(input("Enter the corresponding number to party foe which you want to see the Statistics: "))
             if user_input in Party.parties_dict:
                 name_of_party = Party.parties_dict[user_input]
                 df=pd.read_csv(self.file)
@@ -202,9 +202,9 @@ class Party:
                     sum_of_votes = df[name_of_party].sum()
                     avg_of_votes= df[name_of_party].mean()
                     most_votes_received=df[name_of_party].max()
-                    print(int(sum_of_votes))
-                    print(int(avg_of_votes))
-                    print(int(most_votes_received))
+                    print(int("The total sum of votes for this party is: "sum_of_votes))
+                    print(int("The average number of votes for this party is: "avg_of_votes))
+                    print(int("The maximum number of votes for this party is: " most_votes_received))
 
                 else:
                     print("This party doesnt exist")
