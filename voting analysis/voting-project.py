@@ -211,7 +211,11 @@ class Party:
         try:
             user_input=int(input("Enter the corresponding number to party foe which you want to see the number of votes: "))
             if user_input in Party.parties_dict:
+                votes = Party.parties_dict[user_input].sum()
+                print(votes)
                 
+
+
 
 
 
