@@ -194,7 +194,7 @@ class Party:
         for key,partyname in Party.parties_dict.items():
             print(key,partyname)
         try:
-            user_input=int(input("Enter the corresponding number to party foe which you want to see the Statistics: "))
+            user_input=int(input("Enter the corresponding number to party for which you want to see the Statistics: "))
             if user_input in Party.parties_dict:
                 name_of_party = Party.parties_dict[user_input]
                 df=pd.read_csv(self.file)
