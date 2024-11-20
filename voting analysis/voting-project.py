@@ -213,7 +213,8 @@ class Party:
             if user_input in Party.parties_dict:
                 votes = Party.parties_dict[user_input].sum()
                 print(votes)
-                
+            else:
+
 
 
 
