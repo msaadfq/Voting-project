@@ -202,9 +202,9 @@ class Party:
                     sum_of_votes = df[name_of_party].sum()
                     avg_of_votes= df[name_of_party].mean()
                     most_votes_received=df[name_of_party].max()
-                    print(int("The total sum of votes for this party is: "sum_of_votes))
-                    print(int("The average number of votes for this party is: "avg_of_votes))
-                    print(int("The maximum number of votes for this party is: " most_votes_received))
+                    print(int("The total sum of votes for this party is: ", sum_of_votes))
+                    print(int("The average number of votes for this party is: ", avg_of_votes))
+                    print(int("The maximum number of votes for this party is: ",  most_votes_received))
 
                 else:
                     print("This party doesnt exist")
