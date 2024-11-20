@@ -233,7 +233,7 @@ class Party:
 
 p1=Party("EditedData.csv")
 p1.mp()
-
+p1.vote_count()
 
 
 
