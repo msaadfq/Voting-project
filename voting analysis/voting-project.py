@@ -41,12 +41,12 @@ def welcome_age():
         print("Your age is: ", age_in_years," You cannot continue with this programme.")
         sys.exit()
 
-# welcome_age()
+welcome_age()
 
 
 
 
-# class RegionBased:
+class RegionBased:
 
     region_dictionary = { 1: "East Midlands",
                           2: "East of England",
@@ -73,7 +73,6 @@ def welcome_age():
                 rgn_input= self.region_dictionary[user_input]
                 print("Data for: ",rgn_input)
                 df=pd.read_csv(self.file)
-                print(df.columns)
                 if "Region name" in df.columns:
                     print(df[df["Region name"] == rgn_input][["Constituency name","Region name","Country name","Constituency type"]])
                 else:
@@ -85,8 +84,8 @@ def welcome_age():
 
 
 
-# r1 = RegionBased('EditedData.csv')
-# r1.disp_consti()
+r1 = RegionBased('EditedData.csv')
+r1.disp_consti()
 
 
 
@@ -94,52 +93,7 @@ def welcome_age():
 
 
 
-# "Member gender","Result","First party","Second party","Electorate"	"Valid votes"	"Invalid votes"	"Majority""Member first name","Member surname"
-#test stt
 
-# def mp():
-#     parties_dict = {
-#         1: "APNI",
-#         2: "Con",
-#         3: "DUP",
-#         4: "Green",
-#         5: "Ind",
-#         6: "Lab",
-#         7: "LD",
-#         8: "PC",
-#         9: "RUK",
-#         10: "SDLP",
-#         11: "SF",
-#         12: "SNP",
-#         13: "Spk",
-#         14: "TUV",
-#         15: "UUP"
-#     }
-#
-#     for key,partyname in parties_dict.items():
-#         print(key,partyname)
-#     try:
-#         ask_user=int(input("Pls enter the corresponding number to the party to see the number of Mps: "))
-#         if ask_user in parties_dict:
-#             user_ans= parties_dict[ask_user]
-#             column_name= "First party"
-#             df=pd.read_csv("EditedData.csv")
-#             if column_name in df.columns:
-#                 counter = df[column_name].value_counts()
-#                 count=counter.get(user_ans)
-#                 print("the number of mps is: ", count)
-#             else:
-#                 print("party not found")
-#
-#         else:
-#             print("enter a valid number")
-#     except ValueError:
-#         print("Invalid input")
-#
-# mp()
-
-
-# Class party
 
 # peter said use statistics to calculate
 
@@ -218,7 +172,7 @@ class Party:
 
 
 p1=Party("EditedData.csv")
-# p1.mp()
+p1.mp()
 p1.vote_count()
 
 
