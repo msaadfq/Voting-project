@@ -215,7 +215,13 @@ class Party:
                 df=pd.read_csv(self.file)
                 if name_of_party in df.columns:
                     sum_of_votes = df[name_of_party].sum()
+                    avg_of_votes= df[name_of_party].mean()
+                    most_votes_received=df[name_of_party].max()
+                    least_votes = party_votes.min()
                     print(sum_of_votes)
+                    print(avg_of_votes)
+                    print(most_votes_received)
+                    print(least_votes)
                 else:
                     print("This party doesnt exist")
 
