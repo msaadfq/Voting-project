@@ -206,7 +206,12 @@ class Party:
 
     def vote_count(self):
 
-        for key,partyname in Party.parties_dict:
+        for key,partyname in Party.parties_dict.items():
+            print(key,partyname)
+        try:
+            user_input=int(input("Enter the corresponding number to party foe which you want to see the number of votes: "))
+            if user_input in Party.parties_dict:
+                
 
 
 
