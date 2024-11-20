@@ -9,40 +9,40 @@ from datetime import datetime, timedelta
 
 
 # this function will ask user for their name and age to see if they are 18 plus
-def welcome_age():
-    while True:
-        name = input("Please enter your name: ").upper()
-        if name.isalpha():
-            print("Hello", name, "Welcome to the voting analysis programme.")
-            break  # Exit the loop if the name is valid
-        else:
-            print("Please enter alphabets only.")
-    while True:
-        dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD.")
-        try:
-            birthday =datetime.strptime(dob_input,"%Y-%m-%d")
-            break
-        except ValueError:
-            print("Invalid date format, try again and use the following format: YYYY-MM-DD.")
-    todays_date=datetime.now()
-    age=todays_date - birthday
-    age_in_years=int(age.days /365)
-    info = {"Name":[name],"Age":[age_in_years]}
-    df = pd.DataFrame(info)
-
-    # if file doesn't exist
-    # df.to_csv("name_age.csv", mode="w", index=False)
-
-    # if file exist
-    df.to_csv("name_age.csv", mode="a", header=False, index=False)
-
-    if age_in_years >= 18:
-        print("Your age is: ", age_in_years," You can continue with this programme.")
-    else:
-        print("Your age is: ", age_in_years," You cannot continue with this programme.")
-        sys.exit()
-
-welcome_age()
+# def welcome_age():
+#     while True:
+#         name = input("Please enter your name: ").upper()
+#         if name.isalpha():
+#             print("Hello", name, "Welcome to the voting analysis programme.")
+#             break  # Exit the loop if the name is valid
+#         else:
+#             print("Please enter alphabets only.")
+#     while True:
+#         dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD.")
+#         try:
+#             birthday =datetime.strptime(dob_input,"%Y-%m-%d")
+#             break
+#         except ValueError:
+#             print("Invalid date format, try again and use the following format: YYYY-MM-DD.")
+#     todays_date=datetime.now()
+#     age=todays_date - birthday
+#     age_in_years=int(age.days /365)
+#     info = {"Name":[name],"Age":[age_in_years]}
+#     df = pd.DataFrame(info)
+#
+#     # if file doesn't exist
+#     # df.to_csv("name_age.csv", mode="w", index=False)
+#
+#     # if file exist
+#     df.to_csv("name_age.csv", mode="a", header=False, index=False)
+#
+#     if age_in_years >= 18:
+#         print("Your age is: ", age_in_years," You can continue with this programme.")
+#     else:
+#         print("Your age is: ", age_in_years," You cannot continue with this programme.")
+#         sys.exit()
+#
+# welcome_age()
 
 
 # testing file read
@@ -159,8 +159,56 @@ welcome_age()
 # peter said use statistics to calculate
 
 class Party:
+
+    parties_dict = {
+        1: "APNI",
+        2: "Con",
+        3: "DUP",
+        4: "Green",
+        5: "Ind",
+        6: "Lab",
+        7: "LD",
+        8: "PC",
+        9: "RUK",
+        10: "SDLP",
+        11: "SF",
+        12: "SNP",
+        13: "Spk",
+        14: "TUV",
+        15: "UUP"
+    }
+
     def __init__(self,file):
         self.file=file
 
-    
+    def mp(self):
+
+        for key,partyname in Party.parties_dict.items():
+            print(key,partyname)
+        try:
+            ask_user=int(input("Pls enter the corresponding number to the party to see the number of Mps: "))
+            if ask_user in Party.parties_dict:
+                user_ans= Party.parties_dict[ask_user]
+                column_name= "First party"
+                df=pd.read_csv(self.file)
+                if column_name in df.columns:
+                    counter = df[column_name].value_counts()
+                    count=counter.get(user_ans)
+                    print("the number of mps is: ", count)
+                else:
+                    print("party not found")
+
+            else:
+                print("enter a valid number")
+        except ValueError:
+            print("Invalid input")
+
+p1=Party("EditedData.csv")
+p1.mp()
+
+
+
+
+
+
 
