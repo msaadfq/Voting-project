@@ -211,9 +211,15 @@ class Party:
         try:
             user_input=int(input("Enter the corresponding number to party foe which you want to see the number of votes: "))
             if user_input in Party.parties_dict:
-                votes = Party.parties_dict[user_input].sum()
-                print(votes)
+                name_of_party = Party.parties_dict[user_input]
+                df=pd.read_csv(self.file)
+                if name_of_party in df.columns:
+                    sum_of_votes = df[name_of_party].sum()
+                    print(sum_of_votes)
+                else:
+                    print("This party doesnt exist")
             else:
+                print("Invalid number. Please select a valid party number.")
 
 
 
