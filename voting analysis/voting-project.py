@@ -220,6 +220,8 @@ class Party:
                     print("This party doesnt exist")
             else:
                 print("Invalid number. Please select a valid party number.")
+        except ValueError:
+            print("Invalid input. Please enter a number.")
 
 
 
