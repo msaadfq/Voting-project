@@ -203,6 +203,16 @@ class Party:
         except ValueError:
             print("Invalid input")
 
+
+    def vote_count(self):
+
+        for key,partyname in Party.parties_dict:
+
+
+
+
+
+
 p1=Party("EditedData.csv")
 p1.mp()
 
