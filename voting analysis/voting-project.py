@@ -217,7 +217,7 @@ class Party:
                     sum_of_votes = df[name_of_party].sum()
                     avg_of_votes= df[name_of_party].mean()
                     most_votes_received=df[name_of_party].max()
-                    least_votes = party_votes.min()
+                    least_votes = df[name_of_party].min()
                     print(sum_of_votes)
                     print(avg_of_votes)
                     print(most_votes_received)
