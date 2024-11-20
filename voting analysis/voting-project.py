@@ -199,9 +199,9 @@ class Party:
                 name_of_party = Party.parties_dict[user_input]
                 df=pd.read_csv(self.file)
                 if name_of_party in df.columns:
-                    sum_of_votes = df[name_of_party].sum()
-                    avg_of_votes= df[name_of_party].mean()
-                    most_votes_received=df[name_of_party].max()
+                    sum_of_votes = int(df[name_of_party].sum())
+                    avg_of_votes= int(df[name_of_party].mean())
+                    most_votes_received=int(df[name_of_party].max())
                     print("Showing the Stats for the selected party")
                     print("The total sum of votes for this party is: ", sum_of_votes)
                     print("The average number of votes for this party is: ", avg_of_votes)
