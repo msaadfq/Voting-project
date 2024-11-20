@@ -41,12 +41,12 @@ def welcome_age():
         print("Your age is: ", age_in_years," You cannot continue with this programme.")
         sys.exit()
 
-welcome_age()
+# welcome_age()
 
 
 
 
-class RegionBased:
+# class RegionBased:
 
     region_dictionary = { 1: "East Midlands",
                           2: "East of England",
@@ -85,8 +85,8 @@ class RegionBased:
 
 
 
-r1 = RegionBased('EditedData.csv')
-r1.disp_consti()
+# r1 = RegionBased('EditedData.csv')
+# r1.disp_consti()
 
 
 
@@ -202,9 +202,9 @@ class Party:
                     sum_of_votes = df[name_of_party].sum()
                     avg_of_votes= df[name_of_party].mean()
                     most_votes_received=df[name_of_party].max()
-                    print(int("The total sum of votes for this party is: ", sum_of_votes))
-                    print(int("The average number of votes for this party is: ", avg_of_votes))
-                    print(int("The maximum number of votes for this party is: ",  most_votes_received))
+                    print("The total sum of votes for this party is: ", sum_of_votes)
+                    # print(int("The average number of votes for this party is: ", avg_of_votes))
+                    # print(int("The maximum number of votes for this party is: ",  most_votes_received))
 
                 else:
                     print("This party doesnt exist")
@@ -217,7 +217,7 @@ class Party:
 
 
 p1=Party("EditedData.csv")
-p1.mp()
+# p1.mp()
 p1.vote_count()
 
 
