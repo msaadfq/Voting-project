@@ -43,6 +43,15 @@ def welcome_age():
 
 welcome_age()
 
+def main_menu():
+    print("-----------------")
+    print("Options: ")
+    print(" 1: Search Constituency based on Region")
+    print(" 2: Search the Number of Mps for a party")
+    print(" 3: Look at statistics for a specific Party")
+    ask_for_option=print(int(input("Pls Enter the option number: ")))
+    while ask_for_option > 0 and ask_for_option <= 3:
+        if ask_for_option == 1:
 
 
 
