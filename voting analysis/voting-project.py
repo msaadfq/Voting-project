@@ -62,25 +62,27 @@ class RegionBased:
         self.file = file
 
     def disp_consti(self):
-        print("Showing list of regions: ")
-        for key,rg_name in self.region_dictionary.items():
-            print(key,rg_name)
+        while True:
+            print("Showing list of regions: ")
+            for key,rg_name in self.region_dictionary.items():
+                print(key,rg_name)
 
-        try:
-            user_input=int(input("Please enter the number corresponding to the region you want to look for constituency: "))
+            try:
+                user_input=int(input("Please enter the number corresponding to the region you want to look for constituency: "))
 
-            if user_input in self.region_dictionary:
-                rgn_input= self.region_dictionary[user_input]
-                print("Data for: ",rgn_input)
-                df=pd.read_csv(self.file)
-                if "Region name" in df.columns:
-                    print(df[df["Region name"] == rgn_input][["Constituency name","Region name","Country name","Constituency type"]])
+                if user_input in self.region_dictionary:
+                    rgn_input= self.region_dictionary[user_input]
+                    print("Data for: ",rgn_input)
+                    df=pd.read_csv(self.file)
+                    if "Region name" in df.columns:
+                        print(df[df["Region name"] == rgn_input][["Constituency name","Region name","Country name","Constituency type"]])
+                        break
+                    else:
+                        print("not found")
                 else:
-                    print("not found")
-            else:
-                print("Enter a valid number from 1-10")
-        except ValueError:
-            print("Invalid input")
+                    print("Enter a valid number from 1-10")
+            except ValueError:
+                print("Invalid input")
 
 
 
@@ -121,53 +123,57 @@ class Party:
         self.file=file
 
     def mp(self):
+        while True:
+            for key,partyname in Party.parties_dict.items():
+                print(key,partyname)
+            try:
+                ask_user=int(input("Pls enter the corresponding number to the party to see the number of Mps: "))
+                if ask_user in Party.parties_dict:
+                    user_ans= Party.parties_dict[ask_user]
+                    column_name= "First party"
+                    df=pd.read_csv(self.file)
+                    if column_name in df.columns:
+                        counter = df[column_name].value_counts()
+                        count=counter.get(user_ans)
+                        print("the number of mps is: ", count)
+                        break
+                    else:
+                        print("party not found")
 
-        for key,partyname in Party.parties_dict.items():
-            print(key,partyname)
-        try:
-            ask_user=int(input("Pls enter the corresponding number to the party to see the number of Mps: "))
-            if ask_user in Party.parties_dict:
-                user_ans= Party.parties_dict[ask_user]
-                column_name= "First party"
-                df=pd.read_csv(self.file)
-                if column_name in df.columns:
-                    counter = df[column_name].value_counts()
-                    count=counter.get(user_ans)
-                    print("the number of mps is: ", count)
                 else:
-                    print("party not found")
-
-            else:
-                print("enter a valid number")
-        except ValueError:
-            print("Invalid input")
+                    print("enter a valid number")
+            except ValueError:
+                print("Invalid input")
 
 
     def vote_count(self):
+        while True:
 
-        for key,partyname in Party.parties_dict.items():
-            print(key,partyname)
-        try:
-            user_input=int(input("Enter the corresponding number to party for which you want to see the Statistics: "))
-            if user_input in Party.parties_dict:
-                name_of_party = Party.parties_dict[user_input]
-                df=pd.read_csv(self.file)
-                if name_of_party in df.columns:
-                    sum_of_votes = int(df[name_of_party].sum())
-                    avg_of_votes= int(df[name_of_party].mean())
-                    most_votes_received=int(df[name_of_party].max())
-                    print("Showing the Stats for the selected party")
-                    print("The total sum of votes for this party is: ", sum_of_votes)
-                    print("The average number of votes for this party is: ", avg_of_votes)
-                    print("The maximum number of votes for this party is: ",  most_votes_received)
+
+            for key,partyname in Party.parties_dict.items():
+                print(key,partyname)
+            try:
+                user_input=int(input("Enter the corresponding number to party for which you want to see the Statistics: "))
+                if user_input in Party.parties_dict:
+                    name_of_party = Party.parties_dict[user_input]
+                    df=pd.read_csv(self.file)
+                    if name_of_party in df.columns:
+                        sum_of_votes = int(df[name_of_party].sum())
+                        avg_of_votes= int(df[name_of_party].mean())
+                        most_votes_received=int(df[name_of_party].max())
+                        print("Showing the Stats for the selected party")
+                        print("The total sum of votes for this party is: ", sum_of_votes)
+                        print("The average number of votes for this party is: ", avg_of_votes)
+                        print("The maximum number of votes for this party is: ",  most_votes_received)
+                        break
+
+                    else:
+                        print("This party doesnt exist")
 
                 else:
-                    print("This party doesnt exist")
-
-            else:
-                print("Invalid number. Please select a valid party number.")
-        except ValueError:
-            print("Invalid input. Please enter a number.")
+                    print("Invalid number. Please select a valid party number.")
+            except ValueError:
+                print("Invalid input. Please enter a number.")
 
 
 
