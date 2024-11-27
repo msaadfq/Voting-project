@@ -8,60 +8,61 @@ from datetime import datetime, timedelta
 
 
 # will ask user for name and age to see if they are 18 plus
-def welcome_age():
-    while True:
-        name = input("Please enter your name: ").upper()
-        if name.isalpha():
-            print("Hello", name, "Welcome to the voting analysis programme.")
-            break  # Exit the loop if the name is valid
-        else:
-            print("Please enter alphabets only.")
-    while True:
-        dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD.")
-        try:
-            birthday =datetime.strptime(dob_input,"%Y-%m-%d")
-            break
-        except ValueError:
-            print("Invalid date format, try again and use the following format: YYYY-MM-DD.")
-    todays_date=datetime.now()
-    age=todays_date - birthday
-    age_in_years=int(age.days /365)
-    info = {"Name":[name],"Age":[age_in_years]}
-    df = pd.DataFrame(info)
+# def welcome_age():
+#     while True:
+#         name = input("Please enter your name: ").upper()
+#         if name.isalpha():
+#             print("Hello", name, "Welcome to the voting analysis programme.")
+#             break  # Exit the loop if the name is valid
+#         else:
+#             print("Please enter alphabets only.")
+#     while True:
+#         dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD.")
+#         try:
+#             birthday =datetime.strptime(dob_input,"%Y-%m-%d")
+#             break
+#         except ValueError:
+#             print("Invalid date format, try again and use the following format: YYYY-MM-DD.")
+#     todays_date=datetime.now()
+#     age=todays_date - birthday
+#     age_in_years=int(age.days /365)
+#     info = {"Name":[name],"Age":[age_in_years]}
+#     df = pd.DataFrame(info)
+#
+#     # if file doesn't exist
+#     # df.to_csv("name_age.csv", mode="w", index=False)
+#
+#     # if file exist
+#     df.to_csv("name_age.csv", mode="a", header=False, index=False)
+#
+#     if age_in_years >= 18:
+#         print("Your age is: ", age_in_years," You can continue with this programme.")
+#     else:
+#         print("Your age is: ", age_in_years," You cannot continue with this programme.")
+#         sys.exit()
 
-    # if file doesn't exist
-    # df.to_csv("name_age.csv", mode="w", index=False)
+# welcome_age()
 
-    # if file exist
-    df.to_csv("name_age.csv", mode="a", header=False, index=False)
+# def main_menu():
+#     print("-----------------")
+#     print("Options: ")
+#     print(" 1: Search Constituency based on Region")
+#     print(" 2: Search the Number of Mps for a party")
+#     print(" 3: Look at statistics for a specific Party")
+#     ask_for_option=int(input("Pls Enter the option number: "))
+#     print(ask_for_option)
+#     if ask_for_option >= 1 and ask_for_option <= 3:
+#
+#
+#         # while ask_for_option >= 1 and ask_for_option <= 3:
+#         if ask_for_option == 1:
+#             r1 = RegionBased('EditedData.csv')
+#             r1.disp_consti()
+#         else:
+#             sys.exit()
+#     else:
+#             sys.exit()
 
-    if age_in_years >= 18:
-        print("Your age is: ", age_in_years," You can continue with this programme.")
-    else:
-        print("Your age is: ", age_in_years," You cannot continue with this programme.")
-        sys.exit()
-
-welcome_age()
-
-def main_menu():
-    print("-----------------")
-    print("Options: ")
-    print(" 1: Search Constituency based on Region")
-    print(" 2: Search the Number of Mps for a party")
-    print(" 3: Look at statistics for a specific Party")
-    ask_for_option=print(int(input("Pls Enter the option number: ")))
-    if ask_for_option >= 1 and ask_for_option <= 3:
-
-
-        # while ask_for_option >= 1 and ask_for_option <= 3:
-        if ask_for_option == 1:
-            r1 = RegionBased('EditedData.csv')
-            r1.disp_consti()
-        else:
-            sys.exit()
-    else:
-            sys.exit()
-main_menu()
 class RegionBased:
 
     region_dictionary = { 1: "East Midlands",
@@ -78,6 +79,8 @@ class RegionBased:
         self.file = file
 
     def disp_consti(self):
+        County=0
+        Borough=0
         while True:
             print("Showing list of regions: ")
             for key,rg_name in self.region_dictionary.items():
@@ -91,7 +94,15 @@ class RegionBased:
                     print("Data for: ",rgn_input)
                     df=pd.read_csv(self.file)
                     if "Region name" in df.columns:
-                        print(df[df["Region name"] == rgn_input][["Constituency name","Region name","Country name","Constituency type"]])
+                        counter=(df[df["Region name"] == rgn_input][["Constituency type"]])
+                        if counter == "County":
+                            County=+1
+                            print(County)
+                        else:
+                            Borough="Borough"
+                            Borough=+1
+                            print(counter)
+
                         break
                     else:
                         print("not found")
@@ -102,8 +113,8 @@ class RegionBased:
 
 
 #
-# r1 = RegionBased('EditedData.csv')
-# r1.disp_consti()
+r1 = RegionBased('EditedData.csv')
+r1.disp_consti()
 #
 
 
@@ -197,8 +208,8 @@ class Party:
 # p1.mp()
 # p1.vote_count()
 
-
-
+# main_menu()
+#
 
 
 
