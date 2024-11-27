@@ -50,11 +50,18 @@ def main_menu():
     print(" 2: Search the Number of Mps for a party")
     print(" 3: Look at statistics for a specific Party")
     ask_for_option=print(int(input("Pls Enter the option number: ")))
-    while ask_for_option > 0 and ask_for_option <= 3:
+    if ask_for_option >= 1 and ask_for_option <= 3:
+
+
+        # while ask_for_option >= 1 and ask_for_option <= 3:
         if ask_for_option == 1:
-
-
-
+            r1 = RegionBased('EditedData.csv')
+            r1.disp_consti()
+        else:
+            sys.exit()
+    else:
+            sys.exit()
+main_menu()
 class RegionBased:
 
     region_dictionary = { 1: "East Midlands",
@@ -94,10 +101,10 @@ class RegionBased:
                 print("Invalid input")
 
 
-
-r1 = RegionBased('EditedData.csv')
-r1.disp_consti()
-
+#
+# r1 = RegionBased('EditedData.csv')
+# r1.disp_consti()
+#
 
 
 
@@ -186,9 +193,9 @@ class Party:
 
 
 
-p1=Party("EditedData.csv")
-p1.mp()
-p1.vote_count()
+# p1=Party("EditedData.csv")
+# p1.mp()
+# p1.vote_count()
 
 
 
