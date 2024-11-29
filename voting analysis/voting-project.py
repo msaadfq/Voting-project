@@ -96,8 +96,11 @@ class RegionBased:
                     if "Region name" in df.columns:
                         counter=[]
                         counter=df[df["Region name"] == rgn_input][["Constituency type"]]
+                        counts = counter.value_counts()
+                        for constituency_type, count in counts.items():
+                            print(f"{constituency_type} {count}")
                         # for val in counter:
-                        print(counter.value_counts()).to_string(index=True)
+                        # print(counter.value_counts()).to_string(index=True)
                         # print(counter.value_counts())
                         break
                     # else:
