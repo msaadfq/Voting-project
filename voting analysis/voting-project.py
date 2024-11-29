@@ -188,9 +188,10 @@ class Party:
                     df=pd.read_csv(self.file)
                     if name_of_party in df.columns:
                         sum_of_votes = int(df[name_of_party].sum())
+                        # print(type(df))
                         # for num in name_of_party:
                         #     if num > 0:
-                        avg_of_votes = int(df[name_of_party]>0[name_of_party].mean())
+                        avg_of_votes = int(df[df[name_of_party]>0][name_of_party].mean())
 
 
                         most_votes_received=int(df[name_of_party].max())
