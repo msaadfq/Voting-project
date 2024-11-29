@@ -6,40 +6,39 @@ from datetime import datetime, timedelta
 
 
 
-
 # will ask user for name and age to see if they are 18 plus
-# def welcome_age():
-#     while True:
-#         name = input("Please enter your name: ").upper()
-#         if name.isalpha():
-#             print("Hello", name, "Welcome to the voting analysis programme.")
-#             break  # Exit the loop if the name is valid
-#         else:
-#             print("Please enter alphabets only.")
-#     while True:
-#         dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD.")
-#         try:
-#             birthday =datetime.strptime(dob_input,"%Y-%m-%d")
-#             break
-#         except ValueError:
-#             print("Invalid date format, try again and use the following format: YYYY-MM-DD.")
-#     todays_date=datetime.now()
-#     age=todays_date - birthday
-#     age_in_years=int(age.days /365)
-#     info = {"Name":[name],"Age":[age_in_years]}
-#     df = pd.DataFrame(info)
-#
-#     # if file doesn't exist
-#     # df.to_csv("name_age.csv", mode="w", index=False)
-#
-#     # if file exist
-#     df.to_csv("name_age.csv", mode="a", header=False, index=False)
-#
-#     if age_in_years >= 18:
-#         print("Your age is: ", age_in_years," You can continue with this programme.")
-#     else:
-#         print("Your age is: ", age_in_years," You cannot continue with this programme.")
-#         sys.exit()
+def welcome_age():
+    while True:
+        name = input("Please enter your name: ").upper()
+        if name.isalpha():
+            print("Hello", name, "Welcome to the voting analysis programme.")
+            break  # Exit the loop if the name is valid
+        else:
+            print("Please enter alphabets only.")
+    while True:
+        dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD.")
+        try:
+            birthday =datetime.strptime(dob_input,"%Y-%m-%d")
+            break
+        except ValueError:
+            print("Invalid date format, try again and use the following format: YYYY-MM-DD.")
+    todays_date=datetime.now()
+    age=todays_date - birthday
+    age_in_years=int(age.days /365)
+    info = {"Name":[name],"Age":[age_in_years]}
+    df = pd.DataFrame(info)
+
+    # if file doesn't exist
+    # df.to_csv("name_age.csv", mode="w", index=False)
+
+    # if file exist
+    df.to_csv("name_age.csv", mode="a", header=False, index=False)
+
+    if age_in_years >= 18:
+        print("Your age is: ", age_in_years," You can continue with this programme.")
+    else:
+        print("Your age is: ", age_in_years," You cannot continue with this programme.")
+        sys.exit()
 
 # welcome_age()
 
@@ -228,10 +227,10 @@ def main_menu():
     print(" 1: Search Constituency based on Region")
     print(" 2: Search the Number of Mps for a party")
     print(" 3: Look at statistics for a specific Party")
-    print( "4: Exit the Program")
+    print(" 4: Exit the Program")
     ask_for_option=int(input("Pls Enter the option number: "))
     print(ask_for_option)
-    if ask_for_option >= 1 and ask_for_option <= 3:
+    if ask_for_option >= 1 and ask_for_option <= 4:
 
         # while ask_for_option >= 1 and ask_for_option <= 4:
         if ask_for_option == 1:
@@ -244,8 +243,8 @@ def main_menu():
             p1=Party("EditedData.csv")
             p1.vote_count()
         elif ask_for_option == 4:
-            # sys.exit()
-            print("???")
+            sys.exit()
+            # print("???")
         else:
             print("invalid input")
 
