@@ -49,19 +49,27 @@ from datetime import datetime, timedelta
 #     print(" 1: Search Constituency based on Region")
 #     print(" 2: Search the Number of Mps for a party")
 #     print(" 3: Look at statistics for a specific Party")
+#     print( "4: Exit the Program")
 #     ask_for_option=int(input("Pls Enter the option number: "))
 #     print(ask_for_option)
 #     if ask_for_option >= 1 and ask_for_option <= 3:
 #
 #
-#         # while ask_for_option >= 1 and ask_for_option <= 3:
+#         # while ask_for_option >= 1 and ask_for_option <= 4:
 #         if ask_for_option == 1:
 #             r1 = RegionBased('EditedData.csv')
 #             r1.disp_consti()
+#         elif ask_for_option == 2:
+#             p1 = Party("EditedData.csv")
+#             p1.mp()
+#         elif ask_for_option == 3:
+#             p1=Party("EditedData.csv")
+#             p1.vote_count()
 #         else:
 #             sys.exit()
 #     else:
-#             sys.exit()
+#         print("Pls enter a number from 1-4 ")
+# main_menu()
 
 # class RegionBased:
 
@@ -211,11 +219,40 @@ class Party:
 
 
 
-p1=Party("EditedData.csv")
-# p1.mp()
-p1.vote_count()
+# p1=Party("EditedData.csv")
+ # p1.mp()
+# p1.vote_count()
+def main_menu():
+    print("-----------------")
+    print("Options: ")
+    print(" 1: Search Constituency based on Region")
+    print(" 2: Search the Number of Mps for a party")
+    print(" 3: Look at statistics for a specific Party")
+    print( "4: Exit the Program")
+    ask_for_option=int(input("Pls Enter the option number: "))
+    print(ask_for_option)
+    if ask_for_option >= 1 and ask_for_option <= 3:
 
-# main_menu()
+        # while ask_for_option >= 1 and ask_for_option <= 4:
+        if ask_for_option == 1:
+            r1 = RegionBased('EditedData.csv')
+            r1.disp_consti()
+        elif ask_for_option == 2:
+            p1 = Party("EditedData.csv")
+            p1.mp()
+        elif ask_for_option == 3:
+            p1=Party("EditedData.csv")
+            p1.vote_count()
+        elif ask_for_option == 4:
+            # sys.exit()
+            print("???")
+        else:
+            print("invalid input")
+
+    else:
+        print("Pls enter a number from 1-4 ")
+main_menu()
+
 #
 
 
