@@ -95,9 +95,9 @@ class RegionBased:
                     df=pd.read_csv(self.file)
                     if "Region name" in df.columns:
                         counter=[]
-                        counter=df[df["Region name"] == rgn_input][["Constituency type"]].values()
+                        counter=df[df["Region name"] == rgn_input][["Constituency type"]]
                         # for val in counter:
-                        print(counter.value_counts())
+                        print(counter.value_counts()).to_string(index=True)
                         # print(counter.value_counts())
                         break
                     # else:
