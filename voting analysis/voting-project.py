@@ -96,7 +96,9 @@ class RegionBased:
                     if "Region name" in df.columns:
                         counter=[]
                         counter=df[df["Region name"] == rgn_input][["Constituency type"]]
-                        print(counter.value_counts())
+                        for val in counter:
+                            print(counter.value_counts())
+                        # print(counter.value_counts())
                         break
                     # else:
                     #     print("mm")
