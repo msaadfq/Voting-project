@@ -1,6 +1,6 @@
 
 #starting again
-import sys
+# import sys
 import pandas as pd
 from datetime import datetime, timedelta
 
@@ -38,7 +38,7 @@ def welcome_age():
         print("Your age is: ", age_in_years," You can continue with this programme.")
     else:
         print("Your age is: ", age_in_years," You cannot continue with this programme.")
-        sys.exit()
+        exit()
 
 # welcome_age()
 
@@ -101,13 +101,15 @@ class RegionBased:
                     print("Showing Data for: ",rgn_input)
                     df=pd.read_csv(self.file)
                     if "Region name" in df.columns:
+                        print(df[df["Region name"] == rgn_input][
+                                  ["Constituency name", "Member first name", "Result"]])
                         counter=[]
                         counter=df[df["Region name"] == rgn_input][["Constituency type"]]
-                        colmn_print=df["Region name"] == [rgn_input]["Member first name","Member surname","Result"]
                         counts = counter.value_counts()
                         for constituency_type, count in counts.items():
                             # print(type(constituency_type))
                             print(f"{constituency_type[0]} : {count}")
+                            main_menu()
                         # for val in counter:
                         # print(counter.value_counts()).to_string(index=True)
                         # print(counter.value_counts())
@@ -120,7 +122,7 @@ class RegionBased:
             except ValueError:
                 print("Invalid input")
 
-        print(Borough," " ,County)
+        # print(Borough," " ,County)
 
 
 # r1 = RegionBased('EditedData.csv')
@@ -173,7 +175,9 @@ class Party:
                         counter = df[column_name].value_counts()
                         count=counter.get(user_ans)
                         print("the number of mps is: ", count)
+                        main_menu()
                         break
+
                     else:
                         print("party not found")
 
@@ -207,6 +211,7 @@ class Party:
                         print("The total sum of votes for this party is: ", sum_of_votes)
                         print("The average number of votes for this party is: ", avg_of_votes)
                         print("The maximum number of votes for this party is: ",  most_votes_received)
+                        main_menu()
                         break
 
                     else:
@@ -248,7 +253,7 @@ def main_menu():
                     p1=Party("EditedData.csv")
                     p1.vote_count()
                 elif ask_for_option == 4:
-                    sys.exit()
+                    exit()
                     # print("???")
                 # else:
                 #     print("invalid input")
