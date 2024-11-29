@@ -63,61 +63,61 @@ from datetime import datetime, timedelta
 #     else:
 #             sys.exit()
 
-class RegionBased:
+# class RegionBased:
 
-    region_dictionary = { 1: "East Midlands",
-                          2: "East of England",
-                          3: "London",
-                          4: "North East",
-                          5: "North West",
-                          6: "Scotland",
-                          7: "South East",
-                          8: "South West",
-                          9: "Wales",
-                          10: "Yorkshire and The Humber"}
-    def __init__(self, file):
-        self.file = file
-
-    def disp_consti(self):
-        County=0
-        Borough=0
-        while True:
-            print("Showing list of regions: ")
-            for key,rg_name in self.region_dictionary.items():
-                print(key,rg_name)
-
-            try:
-                user_input=int(input("Please enter the number corresponding to the region you want to look for constituency: "))
-
-                if user_input in self.region_dictionary:
-                    rgn_input= self.region_dictionary[user_input]
-                    print("Data for: ",rgn_input)
-                    df=pd.read_csv(self.file)
-                    if "Region name" in df.columns:
-                        counter=[]
-                        counter=df[df["Region name"] == rgn_input][["Constituency type"]]
-                        counts = counter.value_counts()
-                        for constituency_type, count in counts.items():
-                            # print(type(constituency_type))
-                            print(f"{constituency_type[0]} : {count}")
-                        # for val in counter:
-                        # print(counter.value_counts()).to_string(index=True)
-                        # print(counter.value_counts())
-                        break
-                    # else:
-                    #     print("mm")
-                    #     print(Borough, " ", County)
-                else:
-                    print("Enter a valid number from 1-10")
-            except ValueError:
-                print("Invalid input")
+    # region_dictionary = { 1: "East Midlands",
+    #                       2: "East of England",
+    #                       3: "London",
+    #                       4: "North East",
+    #                       5: "North West",
+    #                       6: "Scotland",
+    #                       7: "South East",
+    #                       8: "South West",
+    #                       9: "Wales",
+    #                       10: "Yorkshire and The Humber"}
+    # def __init__(self, file):
+    #     self.file = file
+    #
+    # def disp_consti(self):
+    #     County=0
+    #     Borough=0
+    #     while True:
+    #         print("Showing list of regions: ")
+    #         for key,rg_name in self.region_dictionary.items():
+    #             print(key,rg_name)
+    #
+    #         try:
+    #             user_input=int(input("Please enter the number corresponding to the region you want to look for constituency: "))
+    #
+    #             if user_input in self.region_dictionary:
+    #                 rgn_input= self.region_dictionary[user_input]
+    #                 print("Showing Data for: ",rgn_input)
+    #                 df=pd.read_csv(self.file)
+    #                 if "Region name" in df.columns:
+    #                     counter=[]
+    #                     counter=df[df["Region name"] == rgn_input][["Constituency type"]]
+    #                     counts = counter.value_counts()
+    #                     for constituency_type, count in counts.items():
+    #                         # print(type(constituency_type))
+    #                         print(f"{constituency_type[0]} : {count}")
+    #                     # for val in counter:
+    #                     # print(counter.value_counts()).to_string(index=True)
+    #                     # print(counter.value_counts())
+    #                     break
+    #                 # else:
+    #                 #     print("mm")
+    #                 #     print(Borough, " ", County)
+    #             else:
+    #                 print("Enter a valid number from 1-10")
+    #         except ValueError:
+    #             print("Invalid input")
 
         # print(Borough," " ,County)
 
 #
-r1 = RegionBased('EditedData.csv')
-r1.disp_consti()
-#
+# r1 = RegionBased('EditedData.csv')
+# r1.disp_consti()
+# #
 
 
 
@@ -188,7 +188,11 @@ class Party:
                     df=pd.read_csv(self.file)
                     if name_of_party in df.columns:
                         sum_of_votes = int(df[name_of_party].sum())
-                        avg_of_votes= int(df[name_of_party].mean())
+                        for num in name_of_party:
+                            if df[df > 0]:
+                                avg_of_votes = int(df[name_of_party].mean())
+
+
                         most_votes_received=int(df[name_of_party].max())
                         print("Showing the Stats for the selected party")
                         print("The total sum of votes for this party is: ", sum_of_votes)
@@ -206,9 +210,9 @@ class Party:
 
 
 
-# p1=Party("EditedData.csv")
+p1=Party("EditedData.csv")
 # p1.mp()
-# p1.vote_count()
+p1.vote_count()
 
 # main_menu()
 #
