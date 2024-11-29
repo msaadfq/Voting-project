@@ -86,7 +86,7 @@ class RegionBased:
             for key,rg_name in self.region_dictionary.items():
                 print(key,rg_name)
 
-            # try:
+            try:
                 user_input=int(input("Please enter the number corresponding to the region you want to look for constituency: "))
 
                 if user_input in self.region_dictionary:
@@ -97,23 +97,14 @@ class RegionBased:
                         counter=[]
                         counter=df[df["Region name"] == rgn_input][["Constituency type"]]
                         print(counter.value_counts())
-
-                        # elif counter.strip() == "Borough":
-                        #      Borough = Borough + 1
-                    else:
-                        print("mm")
-                        print(Borough, " ", County)
-
-
-
-
-
-                #     else:
-                #         print("not found")
-                # else:
+                        break
+                    # else:
+                    #     print("mm")
+                    #     print(Borough, " ", County)
+                else:
                     print("Enter a valid number from 1-10")
-            # except ValueError:
-            #     print("Invalid input")
+            except ValueError:
+                print("Invalid input")
 
         # print(Borough," " ,County)
 
