@@ -145,17 +145,14 @@ class Party:
         2: "Con",
         3: "DUP",
         4: "Green",
-        5: "Ind",
-        6: "Lab",
-        7: "LD",
-        8: "PC",
-        9: "RUK",
-        10: "SDLP",
-        11: "SF",
-        12: "SNP",
-        13: "Spk",
-        14: "TUV",
-        15: "UUP"
+        5: "Lab",
+        6: "LD",
+        7: "PC",
+        8: "RUK",
+        9: "SDLP",
+        10: "SF",
+        11: "SNP",
+        12: "UUP"
     }
 
     def __init__(self,file):
@@ -207,7 +204,8 @@ class Party:
 
 
                         most_votes_received=int(df[name_of_party].max())
-                        print("Showing the Stats for the selected party")
+                        print("Showing the Stats for the selected party: ")
+                        print("----------------------------------------")
                         print("The total sum of votes for this party is: ", sum_of_votes)
                         print("The average number of votes for this party is: ", avg_of_votes)
                         print("The maximum number of votes for this party is: ",  most_votes_received)
