@@ -121,6 +121,8 @@ class RegionBased:
                     print("Enter a valid number from 1-10")
             except ValueError:
                 print("Invalid input")
+            except FileNotFoundError:
+                print("File not found")
 
         # print(Borough," " ,County)
 
@@ -182,6 +184,8 @@ class Party:
                     print("enter a valid number")
             except ValueError:
                 print("Invalid input")
+            except FileNotFoundError:
+                print("File not found")
 
 
     def vote_count(self):
@@ -219,6 +223,8 @@ class Party:
                     print("Invalid number. Please select a valid party number.")
             except ValueError:
                 print("Invalid input. Please enter a number.")
+            except FileNotFoundError:
+                print("File not found")
 
 
 
