@@ -40,8 +40,6 @@ def welcome_age():
         print("Your age is: ", age_in_years," You cannot continue with this programme.")
         exit()
 
-# welcome_age()
-
 # def main_menu():
 #     print("-----------------")
 #     print("Options: ")
@@ -69,6 +67,8 @@ def welcome_age():
 #     else:
 #         print("Pls enter a number from 1-4 ")
 # main_menu()
+def read_data():
+    return  pd.read_csv('EditedData.csv')
 
 class RegionBased:
 
@@ -82,8 +82,8 @@ class RegionBased:
                           8: "South West",
                           9: "Wales",
                           10: "Yorkshire and The Humber"}
-    def __init__(self, file):
-        self.file = file
+    def __init__(self, data):
+        self.df = data
 
     def disp_consti(self):
         County=0
@@ -99,12 +99,12 @@ class RegionBased:
                 if user_input in self.region_dictionary:
                     rgn_input= self.region_dictionary[user_input]
                     print("Showing Data for: ",rgn_input)
-                    df=pd.read_csv(self.file)
-                    if "Region name" in df.columns:
-                        print(df[df["Region name"] == rgn_input][
+                    # df=pd.read_csv(self.file)
+                    if "Region name" in self.df.columns:
+                        print(self.df[self.df["Region name"] == rgn_input][
                                   ["Constituency name", "Member first name", "Result"]])
                         counter=[]
-                        counter=df[df["Region name"] == rgn_input][["Constituency type"]]
+                        counter=self.df[self.df["Region name"] == rgn_input][["Constituency type"]]
                         counts = counter.value_counts()
                         for constituency_type, count in counts.items():
                             # print(type(constituency_type))
@@ -121,8 +121,7 @@ class RegionBased:
                     print("Enter a valid number from 1-10")
             except ValueError:
                 print("Invalid input")
-            except FileNotFoundError:
-                print("File not found")
+
 
         # print(Borough," " ,County)
 
@@ -157,8 +156,8 @@ class Party:
         12: "UUP"
     }
 
-    def __init__(self,file):
-        self.file=file
+    def __init__(self,data):
+        self.df=data
 
     def mp(self):
         while True:
@@ -169,9 +168,8 @@ class Party:
                 if ask_user in Party.parties_dict:
                     user_ans= Party.parties_dict[ask_user]
                     column_name= "First party"
-                    df=pd.read_csv(self.file)
-                    if column_name in df.columns:
-                        counter = df[column_name].value_counts()
+                    if column_name in self.df.columns:
+                        counter = self.df[column_name].value_counts()
                         count=counter.get(user_ans)
                         print("the number of mps is: ", count)
                         main_menu()
@@ -186,6 +184,7 @@ class Party:
                 print("Invalid input")
             except FileNotFoundError:
                 print("File not found")
+                exit()
 
 
     def vote_count(self):
@@ -198,16 +197,16 @@ class Party:
                 user_input=int(input("Enter the corresponding number to party for which you want to see the Statistics: "))
                 if user_input in Party.parties_dict:
                     name_of_party = Party.parties_dict[user_input]
-                    df=pd.read_csv(self.file)
-                    if name_of_party in df.columns:
-                        sum_of_votes = int(df[name_of_party].sum())
+                    # df=pd.read_csv(self.file)
+                    if name_of_party in self.df.columns:
+                        sum_of_votes = int(self.df[name_of_party].sum())
                         # print(type(df))
                         # for num in name_of_party:
                         #     if num > 0:
-                        avg_of_votes = int(df[df[name_of_party]>0][name_of_party].mean())
+                        avg_of_votes = int(self.df[self.df[name_of_party]>0][name_of_party].mean())
 
 
-                        most_votes_received=int(df[name_of_party].max())
+                        most_votes_received=int(self.df[name_of_party].max())
                         print("Showing the Stats for the selected party: ")
                         print("----------------------------------------")
                         print("The total sum of votes for this party is: ", sum_of_votes)
@@ -223,15 +222,23 @@ class Party:
                     print("Invalid number. Please select a valid party number.")
             except ValueError:
                 print("Invalid input. Please enter a number.")
-            except FileNotFoundError:
-                print("File not found")
+            # except FileNotFoundError:
+            #     print("File not found")
 
 
 
 # p1=Party("EditedData.csv")
  # p1.mp()
 # p1.vote_count()
-def main_menu():
+def main_menu(data):
+
+
+    # try:
+    #     data = read_data()
+    # except FileNotFoundError:
+    #     print("File not found")
+    #     exit()
+
     print("-----------------")
     print("Options: ")
     print(" 1: Search Constituency based on Region")
@@ -248,7 +255,7 @@ def main_menu():
 
                 # while ask_for_option >= 1 and ask_for_option <= 4:
                 if ask_for_option == 1:
-                    r1 = RegionBased('EditedData.csv')
+                    r1 = RegionBased(data)
                     r1.disp_consti()
                 elif ask_for_option == 2:
                     p1 = Party("EditedData.csv")
@@ -267,7 +274,15 @@ def main_menu():
         except ValueError:
             print("Invalid input")
 
-main_menu()
+#main
+try:
+    data = read_data()
+except FileNotFoundError:
+    print("File not found")
+    exit()
+
+welcome_age()
+main_menu(data)
 
 #
 
