@@ -109,7 +109,7 @@ class RegionBased:
                         for constituency_type, count in counts.items():
                             # print(type(constituency_type))
                             print(f"{constituency_type[0]} : {count}")
-                            main_menu()
+                            main_menu(data)
                         # for val in counter:
                         # print(counter.value_counts()).to_string(index=True)
                         # print(counter.value_counts())
@@ -258,13 +258,16 @@ def main_menu(data):
                     r1 = RegionBased(data)
                     r1.disp_consti()
                 elif ask_for_option == 2:
-                    p1 = Party("EditedData.csv")
+                    p1 = Party(data)
                     p1.mp()
                 elif ask_for_option == 3:
-                    p1=Party("EditedData.csv")
+                    p1=Party(data)
                     p1.vote_count()
                 elif ask_for_option == 4:
+                    print("Thank you for using this Program")
+                    print("--------------------------------")
                     exit()
+
                     # print("???")
                 # else:
                 #     print("invalid input")
@@ -281,7 +284,7 @@ except FileNotFoundError:
     print("File not found")
     exit()
 
-welcome_age()
+# welcome_age()
 main_menu(data)
 
 #
