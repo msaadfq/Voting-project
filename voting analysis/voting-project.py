@@ -103,17 +103,18 @@ class RegionBased:
                     if "Region name" in self.df.columns:
                         print(self.df[self.df["Region name"] == rgn_input][
                                   ["Constituency name", "Member first name", "Result"]])
-                        counter=[]
+                        # counter=[]
                         counter=self.df[self.df["Region name"] == rgn_input][["Constituency type"]]
                         counts = counter.value_counts()
                         for constituency_type, count in counts.items():
                             # print(type(constituency_type))
                             print(f"{constituency_type[0]} : {count}")
-                            main_menu(data)
+                            # main_menu(data)
                         # for val in counter:
                         # print(counter.value_counts()).to_string(index=True)
                         # print(counter.value_counts())
                         break
+                        main_menu(data)
                     # else:
                     #     print("mm")
                     #     print(Borough, " ", County)
