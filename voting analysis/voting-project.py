@@ -65,7 +65,7 @@ class RegionBased:
                 print(key,rg_name)
 
             try:
-                user_input=int(input("Please enter the number corresponding to the region you want to look for constituency: "))
+                user_input=int(input("Please select a region by entering its corresponding number to view the constituencies and their results. "))
 
                 if user_input in self.region_dictionary:
                     rgn_input= self.region_dictionary[user_input]
@@ -119,7 +119,7 @@ class Party:
                         counter = self.df[column_name].value_counts()
                         count=counter.get(user_ans)
                         print("the number of mps is: ", count)
-                        main_menu()
+                        main_menu(data)
                         break
 
                     else:
@@ -156,7 +156,7 @@ class Party:
                         print("The total sum of votes for this party is: ", sum_of_votes)
                         print("The average number of votes for this party is: ", avg_of_votes)
                         print("The maximum number of votes for this party is: ",  most_votes_received)
-                        main_menu()
+                        # main_menu()
                         break
 
                     else:
