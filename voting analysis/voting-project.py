@@ -4,8 +4,6 @@
 import pandas as pd
 from datetime import datetime, timedelta
 
-
-
 # will ask user for name and age to see if they are 18 plus
 def welcome_age():
     while True:
@@ -40,33 +38,6 @@ def welcome_age():
         print("Your age is: ", age_in_years," You cannot continue with this programme.")
         exit()
 
-# def main_menu():
-#     print("-----------------")
-#     print("Options: ")
-#     print(" 1: Search Constituency based on Region")
-#     print(" 2: Search the Number of Mps for a party")
-#     print(" 3: Look at statistics for a specific Party")
-#     print( "4: Exit the Program")
-#     ask_for_option=int(input("Pls Enter the option number: "))
-#     print(ask_for_option)
-#     if ask_for_option >= 1 and ask_for_option <= 3:
-#
-#
-#         # while ask_for_option >= 1 and ask_for_option <= 4:
-#         if ask_for_option == 1:
-#             r1 = RegionBased('EditedData.csv')
-#             r1.disp_consti()
-#         elif ask_for_option == 2:
-#             p1 = Party("EditedData.csv")
-#             p1.mp()
-#         elif ask_for_option == 3:
-#             p1=Party("EditedData.csv")
-#             p1.vote_count()
-#         else:
-#             sys.exit()
-#     else:
-#         print("Pls enter a number from 1-4 ")
-# main_menu()
 def read_data():
     return  pd.read_csv('EditedData.csv')
 
@@ -99,46 +70,21 @@ class RegionBased:
                 if user_input in self.region_dictionary:
                     rgn_input= self.region_dictionary[user_input]
                     print("Showing Data for: ",rgn_input)
-                    # df=pd.read_csv(self.file)
                     if "Region name" in self.df.columns:
                         print(self.df[self.df["Region name"] == rgn_input][
                                   ["Constituency name", "Member first name", "Result"]])
-                        # counter=[]
                         counter=self.df[self.df["Region name"] == rgn_input][["Constituency type"]]
                         counts = counter.value_counts()
                         for constituency_type, count in counts.items():
                             # print(type(constituency_type))
                             print(f"{constituency_type[0]} : {count}")
-                            # main_menu(data)
-                        # for val in counter:
-                        # print(counter.value_counts()).to_string(index=True)
-                        # print(counter.value_counts())
                         break
                         main_menu(data)
-                    # else:
-                    #     print("mm")
-                    #     print(Borough, " ", County)
                 else:
                     print("Enter a valid number from 1-10")
             except ValueError:
                 print("Invalid input")
 
-
-        # print(Borough," " ,County)
-
-
-# r1 = RegionBased('EditedData.csv')
-# r1.disp_consti()
-# #
-
-
-
-
-
-
-
-
-# peter said use statistics to calculate
 
 class Party:
 
@@ -201,9 +147,6 @@ class Party:
                     # df=pd.read_csv(self.file)
                     if name_of_party in self.df.columns:
                         sum_of_votes = int(self.df[name_of_party].sum())
-                        # print(type(df))
-                        # for num in name_of_party:
-                        #     if num > 0:
                         avg_of_votes = int(self.df[self.df[name_of_party]>0][name_of_party].mean())
 
 
@@ -223,22 +166,10 @@ class Party:
                     print("Invalid number. Please select a valid party number.")
             except ValueError:
                 print("Invalid input. Please enter a number.")
-            # except FileNotFoundError:
-            #     print("File not found")
 
-
-
-# p1=Party("EditedData.csv")
- # p1.mp()
-# p1.vote_count()
 def main_menu(data):
 
 
-    # try:
-    #     data = read_data()
-    # except FileNotFoundError:
-    #     print("File not found")
-    #     exit()
 
     print("-----------------")
     print("Options: ")
@@ -247,14 +178,9 @@ def main_menu(data):
     print(" 3: Look at statistics for a specific Party")
     print(" 4: Exit the Program")
     while True:
-
         try:
-
             ask_for_option=int(input("Pls Enter the option number: "))
-            # print(ask_for_option)
             if ask_for_option >= 1 and ask_for_option <= 4:
-
-                # while ask_for_option >= 1 and ask_for_option <= 4:
                 if ask_for_option == 1:
                     r1 = RegionBased(data)
                     r1.disp_consti()
@@ -268,17 +194,10 @@ def main_menu(data):
                     print("Thank you for using this Program")
                     print("--------------------------------")
                     exit()
-
-                    # print("???")
-                # else:
-                #     print("invalid input")
-
             else:
                 print("Pls enter a number from 1-4 ")
         except ValueError:
             print("Invalid input")
-
-#main
 try:
     data = read_data()
 except FileNotFoundError:
@@ -288,7 +207,6 @@ except FileNotFoundError:
 # welcome_age()
 main_menu(data)
 
-#
 
 
 
