@@ -1,22 +1,19 @@
-
-#starting again
-# import sys
 import pandas as pd
 from datetime import datetime, timedelta
 
 # will ask user for name and age to see if they are 18 plus
 def welcome_age():
     while True:
-        name = input("Please enter your name: ").upper()
-        if name.isalpha():
+        name = input("Please enter your name: ").upper() #convert the name to upper case letters only
+        if name.isalpha(): #check if the input is alphabets only
             print("Hello", name, "Welcome to the voting analysis programme.")
             break  # Exit the loop if the name is valid
         else:
-            print("Please enter alphabets only.")
+            print("Please enter alphabets only.") #will print this message if the user doesnt enter alphabets
     while True:
         dob_input=input("Pls enter your date of birth in the format: YYYY-MM-DD.")
         try:
-            birthday =datetime.strptime(dob_input,"%Y-%m-%d")
+            birthday =datetime.strptime(dob_input,"%Y-%m-%d") #this will validate the date format
             break
         except ValueError:
             print("Invalid date format, try again and use the following format: YYYY-MM-DD.")
@@ -76,7 +73,6 @@ class RegionBased:
                         counter=self.df[self.df["Region name"] == rgn_input][["Constituency type"]]
                         counts = counter.value_counts()
                         for constituency_type, count in counts.items():
-                            # print(type(constituency_type))
                             print(f"{constituency_type[0]} : {count}")
                         break
                         main_menu(data)
@@ -144,7 +140,6 @@ class Party:
                 user_input=int(input("Enter the corresponding number to party for which you want to see the Statistics: "))
                 if user_input in Party.parties_dict:
                     name_of_party = Party.parties_dict[user_input]
-                    # df=pd.read_csv(self.file)
                     if name_of_party in self.df.columns:
                         sum_of_votes = int(self.df[name_of_party].sum())
                         avg_of_votes = int(self.df[self.df[name_of_party]>0][name_of_party].mean())
@@ -204,7 +199,7 @@ except FileNotFoundError:
     print("File not found")
     exit()
 
-# welcome_age()
+welcome_age()
 main_menu(data)
 
 
