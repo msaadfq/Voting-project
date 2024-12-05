@@ -16,10 +16,12 @@ def welcome_age():
             birthday =datetime.strptime(dob_input,"%Y-%m-%d") #this will validate the date format
             break
         except ValueError:
-            print("Invalid date format, try again and use the following format: YYYY-MM-DD.")
-    todays_date=datetime.now()
-    age=todays_date - birthday
-    age_in_years=int(age.days /365)
+            print("Invalid date format, try again and use the following format: YYYY-MM-DD.") #it will print this if the format is wrong
+    todays_date=datetime.now() # this will get todays date
+    age=todays_date - birthday #this will calculate the age in days
+    age_in_years=int(age.days /365) #will convert the age to years
+
+    #this will save the name and age that user will input to a file
     info = {"Name":[name],"Age":[age_in_years]}
     df = pd.DataFrame(info)
 
@@ -27,19 +29,21 @@ def welcome_age():
     # df.to_csv("name_age.csv", mode="w", index=False)
 
     # if file exist
-    df.to_csv("name_age.csv", mode="a", header=False, index=False)
+    df.to_csv("name_age.csv", mode="a", header=False, index=False) #this will append the name and age for each user to the file
 
-    if age_in_years >= 18:
+    if age_in_years >= 18:  # if loop to check if  you are above 18 or not
         print("Your age is: ", age_in_years," You can continue with this programme.")
     else:
         print("Your age is: ", age_in_years," You cannot continue with this programme.")
-        exit()
+        exit() #this will exit the program if the user isnt 18 plus
 
-def read_data():
+def read_data(): #this funnction will read the file so everytime i want to read the file i will just call this function
     return  pd.read_csv('EditedData.csv')
 
-class RegionBased:
+class RegionBased: #this class will search for contituency based on the region
 
+
+    #this dictionary reprensents numbers that correspond to the region name
     region_dictionary = { 1: "East Midlands",
                           2: "East of England",
                           3: "London",
@@ -51,26 +55,26 @@ class RegionBased:
                           9: "Wales",
                           10: "Yorkshire and The Humber"}
     def __init__(self, data):
-        self.df = data
+        self.df = data #this will link the data in the file to the class instance
 
-    def disp_consti(self):
+    def disp_consti(self): # this method will display constituencies and their results based on the user input
         County=0
         Borough=0
         while True:
             print("Showing list of regions: ")
             for key,rg_name in self.region_dictionary.items():
-                print(key,rg_name)
+                print(key,rg_name) #this will print the whole dictionary
 
             try:
                 user_input=int(input("Please select a region by entering its corresponding number to view the constituencies and their results. "))
 
-                if user_input in self.region_dictionary:
+                if user_input in self.region_dictionary: #this will validate region selection
                     rgn_input= self.region_dictionary[user_input]
                     print("Showing Data for: ",rgn_input)
-                    if "Region name" in self.df.columns:
+                    if "Region name" in self.df.columns: #this will filter the data based on the selection of region
                         print(self.df[self.df["Region name"] == rgn_input][
                                   ["Constituency name", "Member first name", "Result"]])
-                        counter=self.df[self.df["Region name"] == rgn_input][["Constituency type"]]
+                        counter=self.df[self.df["Region name"] == rgn_input][["Constituency type"]] #this will count the const. and display them
                         counts = counter.value_counts()
                         for constituency_type, count in counts.items():
                             print(f"{constituency_type[0]} : {count}")
@@ -102,7 +106,7 @@ class Party:
     def __init__(self,data):
         self.df=data
 
-    def mp(self):
+    def mp(self): #this method will display the number of MPs for a selected party
         while True:
             for key,partyname in Party.parties_dict.items():
                 print(key,partyname)
@@ -111,7 +115,7 @@ class Party:
                 if ask_user in Party.parties_dict:
                     user_ans= Party.parties_dict[ask_user]
                     column_name= "First party"
-                    if column_name in self.df.columns:
+                    if column_name in self.df.columns: #this will see if that column exists in the file, which there is
                         counter = self.df[column_name].value_counts()
                         count=counter.get(user_ans)
                         print("the number of mps is: ", count)
@@ -130,7 +134,7 @@ class Party:
                 exit()
 
 
-    def vote_count(self):
+    def vote_count(self): #this methos is gonna display vote statistics for the selected party
         while True:
 
 
@@ -141,11 +145,11 @@ class Party:
                 if user_input in Party.parties_dict:
                     name_of_party = Party.parties_dict[user_input]
                     if name_of_party in self.df.columns:
-                        sum_of_votes = int(self.df[name_of_party].sum())
-                        avg_of_votes = int(self.df[self.df[name_of_party]>0][name_of_party].mean())
+                        sum_of_votes = int(self.df[name_of_party].sum()) #sum of votes
+                        avg_of_votes = int(self.df[self.df[name_of_party]>0][name_of_party].mean()) #avg of votes
 
 
-                        most_votes_received=int(self.df[name_of_party].max())
+                        most_votes_received=int(self.df[name_of_party].max()) #max no. of votes
                         print("Showing the Stats for the selected party: ")
                         print("----------------------------------------")
                         print("The total sum of votes for this party is: ", sum_of_votes)
@@ -175,7 +179,7 @@ def main_menu(data):
     while True:
         try:
             ask_for_option=int(input("Pls Enter the option number: "))
-            if ask_for_option >= 1 and ask_for_option <= 4:
+            if ask_for_option >= 1 and ask_for_option <= 4: #this is going to validate menu option
                 if ask_for_option == 1:
                     r1 = RegionBased(data)
                     r1.disp_consti()
@@ -193,7 +197,7 @@ def main_menu(data):
                 print("Pls enter a number from 1-4 ")
         except ValueError:
             print("Invalid input")
-try:
+try: #this is basically just going to read data from the file and handle missing file scenario as apejoye told us we need to add this
     data = read_data()
 except FileNotFoundError:
     print("File not found")
@@ -201,7 +205,5 @@ except FileNotFoundError:
 
 welcome_age()
 main_menu(data)
-
-
 
 
