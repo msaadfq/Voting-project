@@ -168,25 +168,15 @@ class CandidateSearch:
 
     def search_candidate(self):
         while True:
-            candidate_name = input("Enter the candidate's FIRST name and SURNAME to search: ").strip().title()
-            if not candidate_name:
-                print("Please enter a valid name.")
-                continue
+            candidate_name = input("Enter the candidate's FIRST name to search: ")
             if "Member first name" in self.df.columns:
-                # and "Member surname" in self.df.columns
-                show_by_name = self.df[(self.df["Member first name"].str.contains(candidate_name,case=False))]
-                                  # (self.df["Member surname"].str.contains(candidate_name,case=False))]
-                if not show_by_name.empty:
+                show_by_name = self.df[(self.df["Member first name"].str.contains(candidate_name,case=False))]#look for first name and makes sure its not case sensitive
+                if not show_by_name.empty: #this will see if there are any candidates with that name
                     print("Showing results:")
                     print(show_by_name[["Member first name", "Member surname", "Constituency name", "Result"]])
                     break
                 else:
                     print("No candidate found with the name:", candidate_name)
-            else:
-                print("Candidate data is not available.")
-                break
-# c1=CandidateSearch(read_data())
-# c1.search_candidate()
 def main_menu(data):
     while True:
         print("-----------------")
@@ -194,11 +184,12 @@ def main_menu(data):
         print(" 1: Search Constituency based on Region")
         print(" 2: Search the Number of Mps for a party")
         print(" 3: Look at statistics for a specific Party")
-        print(" 4: Exit the Program")
+        print(" 4: Search by candidate name")
+        print(" 5: Exit the Program")
         # while True:
         try:
             ask_for_option=int(input("Pls Enter the option number: "))
-            if ask_for_option >= 1 and ask_for_option <= 4: #this is going to validate menu option
+            if ask_for_option >= 1 and ask_for_option <= 5: #this is going to validate menu option
                 if ask_for_option == 1:
                     r1 = RegionBased(data)
                     r1.disp_consti()
@@ -209,6 +200,9 @@ def main_menu(data):
                     p1=Party(data)
                     p1.vote_count()
                 elif ask_for_option == 4:
+                    c1=CandidateSearch(data)
+                    c1.search_candidate()
+                elif ask_for_option == 5:
                     print("Thank you for using this Program")
                     print("--------------------------------")
                     exit()
@@ -223,8 +217,6 @@ except FileNotFoundError:
     exit()
 
 # welcome_age()
-c1=CandidateSearch(data)
-c1.search_candidate()
 main_menu(data)
 
 
