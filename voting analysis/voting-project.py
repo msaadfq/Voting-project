@@ -58,8 +58,6 @@ class RegionBased: #this class will search for contituency based on the region
         self.df = data #this will link the data in the file to the class instance
 
     def disp_consti(self): # this method will display constituencies and their results based on the user input
-        County=0
-        Borough=0
         while True:
             print("Showing list of regions: ")
             for key,rg_name in self.region_dictionary.items():
@@ -79,7 +77,6 @@ class RegionBased: #this class will search for contituency based on the region
                         for constituency_type, count in counts.items():
                             print(f"{constituency_type[0]} : {count}")
                         break
-                    main_menu(data)
                 else:
                     print("Enter a valid number from 1-10")
             except ValueError:
@@ -119,9 +116,7 @@ class Party:
                         counter = self.df[column_name].value_counts()
                         count=counter.get(user_ans)
                         print("the number of mps is: ", count)
-                        # main_menu(data)
                         break
-                        main_menu(data)
                     else:
                         print("party not found")
 
@@ -155,7 +150,6 @@ class Party:
                         print("The total sum of votes for this party is: ", sum_of_votes)
                         print("The average number of votes for this party is: ", avg_of_votes)
                         print("The maximum number of votes for this party is: ",  most_votes_received)
-                        # main_menu()
                         break
 
                     else:
