@@ -165,6 +165,17 @@ class Party:
 class CandidateSearch:
     def __init__(self, data):
         self.df = data
+
+    def search_candidate(self):
+        while True:
+            candidate_name = input("Enter the candidate's FIRST name and SURNAME to search: ").strip().title()
+            if not candidate_name:
+                print("Please enter a valid name.")
+                continue
+            if "Member first name" in self.df.columns and "Member last name" in self.df.columns:
+                show_by_name = self.df[(self.df["Member first name"].str.contains(candidate_name,))
+                                  (self.df["Member last name"].str.contains(candidate_name))]
+              
 def main_menu(data):
     while True:
         print("-----------------")
