@@ -145,11 +145,14 @@ class Party:
 
 
                         most_votes_received=int(self.df[name_of_party].max()) #max no. of votes
-                        print("Showing the Stats for the selected party: ")
+                        print("Showing the Stats for the selected party: " ,name_of_party)
                         print("----------------------------------------")
                         print("The total sum of votes for this party is: ", sum_of_votes)
                         print("The average number of votes for this party is: ", avg_of_votes)
                         print("The maximum number of votes for this party is: ",  most_votes_received)
+                        info = {"Name of Party": [name_of_party], "Total votes recieved": [sum_of_votes],"Average number of votes": [avg_of_votes], "Maximum votes received": [most_votes_received]}
+                        df = pd.DataFrame(info)
+                        df.to_csv("stats.csv", mode="a", header=False, index=False)
                         break
 
                     else:
