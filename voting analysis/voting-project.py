@@ -172,9 +172,9 @@ class CandidateSearch:
             if not candidate_name:
                 print("Please enter a valid name.")
                 continue
-            if "Member first name" in self.df.columns and "Member last name" in self.df.columns:
-                show_by_name = self.df[(self.df["Member first name"].str.contains(candidate_name,)) &
-                                  (self.df["Member last name"].str.contains(candidate_name))]
+            if "Member first name" in self.df.columns and "Member surname" in self.df.columns:
+                show_by_name = self.df[(self.df["Member first name"].str.contains(candidate_name,case=False)) &
+                                  (self.df["Member surname"].str.contains(candidate_name,case=False))]
                 if not show_by_name.empty:
                     print("Search Results:")
                     print(show_by_name[["Member first name", "Member last name", "Constituency name", "Result"]])
@@ -184,8 +184,8 @@ class CandidateSearch:
             else:
                 print("Candidate data is not available.")
                 break
-c1=CandidateSearch(read_data())
-c1.search_candidate()
+# c1=CandidateSearch(read_data())
+# c1.search_candidate()
 def main_menu(data):
     while True:
         print("-----------------")
@@ -222,6 +222,8 @@ except FileNotFoundError:
     exit()
 
 # welcome_age()
+c1=CandidateSearch(data)
+c1.search_candidate()
 main_menu(data)
 
 
