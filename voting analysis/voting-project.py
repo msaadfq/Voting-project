@@ -79,7 +79,7 @@ class RegionBased: #this class will search for contituency based on the region
                         for constituency_type, count in counts.items():
                             print(f"{constituency_type[0]} : {count}")
                         break
-                        main_menu(data)
+                    main_menu(data)
                 else:
                     print("Enter a valid number from 1-10")
             except ValueError:
@@ -119,9 +119,9 @@ class Party:
                         counter = self.df[column_name].value_counts()
                         count=counter.get(user_ans)
                         print("the number of mps is: ", count)
-                        main_menu(data)
+                        # main_menu(data)
                         break
-
+                        main_menu(data)
                     else:
                         print("party not found")
 
@@ -203,7 +203,7 @@ except FileNotFoundError:
     print("File not found")
     exit()
 
-welcome_age()
+# welcome_age()
 main_menu(data)
 
 
