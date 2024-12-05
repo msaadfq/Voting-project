@@ -167,16 +167,14 @@ class Party:
                 print("Invalid input. Please enter a number.")
 
 def main_menu(data):
-
-
-
-    print("-----------------")
-    print("Options: ")
-    print(" 1: Search Constituency based on Region")
-    print(" 2: Search the Number of Mps for a party")
-    print(" 3: Look at statistics for a specific Party")
-    print(" 4: Exit the Program")
     while True:
+        print("-----------------")
+        print("Options: ")
+        print(" 1: Search Constituency based on Region")
+        print(" 2: Search the Number of Mps for a party")
+        print(" 3: Look at statistics for a specific Party")
+        print(" 4: Exit the Program")
+        # while True:
         try:
             ask_for_option=int(input("Pls Enter the option number: "))
             if ask_for_option >= 1 and ask_for_option <= 4: #this is going to validate menu option
