@@ -175,7 +175,15 @@ class CandidateSearch:
             if "Member first name" in self.df.columns and "Member last name" in self.df.columns:
                 show_by_name = self.df[(self.df["Member first name"].str.contains(candidate_name,))
                                   (self.df["Member last name"].str.contains(candidate_name))]
-              
+                if not show_by_name.empty:
+                    print("Search Results:")
+                    print(show_by_name[["Member first name", "Member last name", "Constituency name", "Result"]])
+                    break
+                else:
+                    print("No candidate found with the name:", candidate_name)
+            else:
+                print("Candidate data is not available.")
+                break
 def main_menu(data):
     while True:
         print("-----------------")
