@@ -19,7 +19,7 @@ def welcome_age():
             print("Invalid date format, try again and use the following format: YYYY-MM-DD.") #it will print this if the format is wrong
     todays_date=datetime.now() # this will get todays date
     age=todays_date - birthday #this will calculate the age in days
-    age_in_years=int(age.days /365) #will convert the age to years
+    age_in_years=int(age.days /365) #will convert the age to years #Ismail Tasdelen (2023)
 
     #this will save the name and age that user will input to a file
     info = {"Name":[name],"Age":[age_in_years]}
@@ -29,6 +29,7 @@ def welcome_age():
     # df.to_csv("name_age.csv", mode="w", index=False)
 
     # if file exist
+    # edn (2018)
     df.to_csv("name_age.csv", mode="a", header=False, index=False) #this will append the name and age for each user to the file
 
     if age_in_years >= 18:  # if loop to check if  you are above 18 or not
@@ -71,11 +72,11 @@ class RegionBased: #this class will search for contituency based on the region
                     print("Showing Data for: ",rgn_input)
                     if "Region name" in self.df.columns: #this will filter the data based on the selection of region
                         print(self.df[self.df["Region name"] == rgn_input][
-                                  ["Constituency name", "Member first name", "Result"]])
+                                  ["Constituency name", "Member first name", "Result"]]) #GeeksforGeeks. (2019).
                         counter=self.df[self.df["Region name"] == rgn_input][["Constituency type"]] #this will count the const. and display them
-                        counts = counter.value_counts()
+                        counts = counter.value_counts() #GeeksforGeeks. (2018)
                         for constituency_type, count in counts.items():
-                            print(f"{constituency_type[0]} : {count}")
+                            print(f"{constituency_type[0]} : {count}") #this will only accesses the first element which will print a more clear data
                         break
                 else:
                     print("Enter a valid number from 1-10")
@@ -106,7 +107,7 @@ class Party:
     def mp(self): #this method will display the number of MPs for a selected party
         while True:
             for key,partyname in Party.parties_dict.items():
-                print(key,partyname)
+                print(key,partyname) #GeeksforGeeks. (2018)
             try:
                 ask_user=int(input("Pls enter the corresponding number to the party to see the number of Mps: "))
                 if ask_user in Party.parties_dict:
@@ -142,9 +143,7 @@ class Party:
                     if name_of_party in self.df.columns:
                         sum_of_votes = int(self.df[name_of_party].sum()) #sum of votes
                         avg_of_votes = int(self.df[self.df[name_of_party]>0][name_of_party].mean()) #avg of votes
-
-
-                        most_votes_received=int(self.df[name_of_party].max()) #max no. of votes
+                        most_votes_received=int(self.df[name_of_party].max()) #max no. of votes # pandas.pydata.org.(n.d.).
                         print("Showing the Stats for the selected party: " ,name_of_party)
                         print("----------------------------------------")
                         print("The total sum of votes for this party is: ", sum_of_votes)
@@ -170,8 +169,9 @@ class CandidateSearch:
         while True:
             candidate_name = input("Enter the candidate's FIRST name to search: ")
             if "Member first name" in self.df.columns:
+                #Alex The Analyst (2023).
                 show_by_name = self.df[(self.df["Member first name"].str.contains(candidate_name,case=False))]#look for first name and makes sure its not case sensitive
-                if not show_by_name.empty: #this will see if there are any candidates with that name
+                if not show_by_name.empty: #this will see if there are any candidates with that name #Zangiev, A. (2016)
                     print("Showing results:")
                     print(show_by_name[["Member first name", "Member surname", "Constituency name", "Result"]])
                     break
