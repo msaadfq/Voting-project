@@ -150,7 +150,10 @@ class Party:
                         print("The maximum number of votes for this party is: ",  most_votes_received)
                         info = {"Name of Party": [name_of_party], "Total votes recieved": [sum_of_votes],"Average number of votes": [avg_of_votes], "Maximum votes received": [most_votes_received]}
                         df = pd.DataFrame(info)
-                        df.to_csv("stats.csv", mode="a", header=False, index=False)
+                        if not os.path.exists('stats.csv'):
+                            df.to_csv("stats.csv", mode="w", index=False)
+                        else:
+                            df.to_csv("stats.csv", mode="a", header=False, index=False)
                         break
 
                     else:
@@ -215,7 +218,7 @@ except FileNotFoundError:
     print("File not found")
     exit()
 
-welcome_age()
+# welcome_age()
 main_menu(data)
 
 
