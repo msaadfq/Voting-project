@@ -172,12 +172,13 @@ class CandidateSearch:
             if not candidate_name:
                 print("Please enter a valid name.")
                 continue
-            if "Member first name" in self.df.columns and "Member surname" in self.df.columns:
-                show_by_name = self.df[(self.df["Member first name"].str.contains(candidate_name,case=False)) &
-                                  (self.df["Member surname"].str.contains(candidate_name,case=False))]
+            if "Member first name" in self.df.columns:
+                # and "Member surname" in self.df.columns
+                show_by_name = self.df[(self.df["Member first name"].str.contains(candidate_name,case=False))]
+                                  # (self.df["Member surname"].str.contains(candidate_name,case=False))]
                 if not show_by_name.empty:
-                    print("Search Results:")
-                    print(show_by_name[["Member first name", "Member last name", "Constituency name", "Result"]])
+                    print("Showing results:")
+                    print(show_by_name[["Member first name", "Member surname", "Constituency name", "Result"]])
                     break
                 else:
                     print("No candidate found with the name:", candidate_name)
