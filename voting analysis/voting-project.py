@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 from datetime import datetime, timedelta
 
@@ -24,13 +25,11 @@ def welcome_age():
     #this will save the name and age that user will input to a file
     info = {"Name":[name],"Age":[age_in_years]}
     df = pd.DataFrame(info)
-
-    # if file doesn't exist
-    # df.to_csv("name_age.csv", mode="w", index=False)
-
-    # if file exist
-    # edn (2018)
-    df.to_csv("name_age.csv", mode="a", header=False, index=False) #this will append the name and age for each user to the file
+    if not os.path.exists('name_age.csv'):
+        df.to_csv("name_age.csv", mode="w", index=False)
+    else:
+        # edn (2018)
+        df.to_csv("name_age.csv", mode="a", header=False, index=False) #this will append the name and age for each user to the file
 
     if age_in_years >= 18:  # if loop to check if  you are above 18 or not
         print("Your age is: ", age_in_years," You can continue with this programme.")
@@ -216,7 +215,7 @@ except FileNotFoundError:
     print("File not found")
     exit()
 
-# welcome_age()
+welcome_age()
 main_menu(data)
 
 
