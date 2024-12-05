@@ -162,7 +162,9 @@ class Party:
                     print("Invalid number. Please select a valid party number.")
             except ValueError:
                 print("Invalid input. Please enter a number.")
-
+class CandidateSearch:
+    def __init__(self, data):
+        self.df = data
 def main_menu(data):
     while True:
         print("-----------------")
