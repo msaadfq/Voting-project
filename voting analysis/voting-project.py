@@ -218,7 +218,7 @@ except FileNotFoundError:
     print("File not found")
     exit()
 
-# welcome_age()
+welcome_age()
 main_menu(data)
 
 
