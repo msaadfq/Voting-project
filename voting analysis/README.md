@@ -2,17 +2,17 @@
 Muhammad Saad Farooq-T0449946
 
 What my code does:
-This Python code creates a Voting Analysis System that helps users work with election data. The program lets users find constituencies by region, see how many MPs belong to each party, check how many votes each party got, and look up candidates. It also checks the user's age before they can use the program and saves their information (name, age, voting stats) in CSV files.
+the code creates a Voting Analysis System that helps users work with election data. The program lets users find constituencies by region, see how many MPs belong to each party, check how many votes each party got, and look up candidates. It also checks the user's age before they can use the program and saves their information (name, age, voting stats) in CSV files.
 
 
 
 Key Issues:
 User Experience: Making sure the system is easy to use and provides clear results for users.
-Data Management: Safely storing and accurately retrieving large amounts of election data.
+Data Management: Safely storing and accurately retrieving large amounts of election data beacuse it has hundreds or rows.
 
 How I Solved These Issues:
-Easy-to-Use Design: The program has simple input questions and clear results, making it easy for people to use and understand.
-Accurate Calculations and Data Display: By using Pandas, the program does accurate math on data and shows statistics correctly.
+Easy-to-Use Design: The program now has simple input questions and clear results, making it easy for people to use and understand.
+Accurate Calculations and Data Display: By using Pandas, my program does accurate math on data and shows statistics correctly.
 
 Pseudocode:
 
