@@ -67,7 +67,7 @@ class RegionBased: #this class will search for contituency based on the region
                 user_input=int(input("Please select a region by entering its corresponding number to view the constituencies and their results. "))
 
                 if user_input in self.region_dictionary: #this will validate region selection
-                    rgn_input= self.region_dictionary[user_input]
+                    rgn_input= self.region_dictionary[user_input] #match key to value
                     print("Showing Data for: ",rgn_input)
                     if "Region name" in self.df.columns: #this will filter the data based on the selection of region
                         print(self.df[self.df["Region name"] == rgn_input][
@@ -109,12 +109,12 @@ class Party:
                 print(key,partyname) #GeeksforGeeks. (2018)
             try:
                 ask_user=int(input("Pls enter the corresponding number to the party to see the number of Mps: "))
-                if ask_user in Party.parties_dict:
-                    user_ans= Party.parties_dict[ask_user]
+                if ask_user in Party.parties_dict: #validate the selection of party
+                    user_ans= Party.parties_dict[ask_user] #this will retrieve the party name corresponding to the number entered by the user
                     column_name= "First party"
                     if column_name in self.df.columns: #this will see if that column exists in the file, which there is
                         counter = self.df[column_name].value_counts()
-                        count=counter.get(user_ans)
+                        count=counter.get(user_ans) # this will get the count of occurrences of the selected party from the value_counts result
                         print("the number of mps is: ", count)
                         break
                     else:
@@ -129,7 +129,7 @@ class Party:
                 exit()
 
 
-    def vote_count(self): #this methos is gonna display vote statistics for the selected party
+    def vote_count(self): #this method is gonna display vote statistics for the selected party
         while True:
 
 
@@ -170,7 +170,7 @@ class CandidateSearch:
     def search_candidate(self):
         while True:
             candidate_name = input("Enter the candidate's FIRST name to search: ")
-            if "Member first name" in self.df.columns:
+            if "Member first name" in self.df.columns: #see if that is a column
                 #Alex The Analyst (2023).
                 show_by_name = self.df[(self.df["Member first name"].str.contains(candidate_name,case=False))]#look for first name and makes sure its not case sensitive
                 if not show_by_name.empty: #this will see if there are any candidates with that name #Zangiev, A. (2016)
@@ -209,7 +209,7 @@ def main_menu(data):
                     print("--------------------------------")
                     exit()
             else:
-                print("Pls enter a number from 1-4 ")
+                print("Pls enter a number from 1-5 ")
         except ValueError:
             print("Invalid input")
 try: #this is basically just going to read data from the file and handle missing file scenario as apejoye told us we need to add this
