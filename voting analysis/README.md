@@ -1,7 +1,7 @@
 # Voting-project
 Muhammad Saad Farooq-T0449946
 
-Purpose of the Code:
+What my code does:
 This Python code creates a Voting Analysis System that helps users work with election data. The program lets users find constituencies by region, see how many MPs belong to each party, check how many votes each party got, and look up candidates. It also checks the user's age before they can use the program and saves their information (name, age, voting stats) in CSV files.
 
 
@@ -81,4 +81,31 @@ search_candidate(): Searches for a candidate by first name and displays election
 
 main_menu()
 Purpose: Displays the main menu with different user options.
+
+Reference list:
+Alex The Analyst (2023). Filtering Columns and Rows in Pandas | Python Pandas Tutorials. [online] YouTube. Available at: https://www.youtube.com/watch?v=kB7FV-ijdqE 
+
+edn (2018). how read csv, append new data, and write to a new csv with pandas. [online] Stack Overflow. Available at: https://stackoverflow.com/questions/51276232/how-read-csv-append-new-data-and-write-to-a-new-csv-with-pandas.
+
+GeeksforGeeks. (2018). Python | Accessing Key-value in Dictionary. [online] Available at: https://www.geeksforgeeks.org/python-accessing-key-value-in-dictionary/.
+
+GeeksforGeeks. (2018). Python | Pandas Index.value_counts(). [online] Available at: https://www.geeksforgeeks.org/python-pandas-index-value_counts/.
+
+GeeksforGeeks. (2019). Indexing and Selecting Data with Pandas. [online] Available at: https://www.geeksforgeeks.org/indexing-and-selecting-data-with-pandas/.
+
+Ismail Tasdelen (2023). Current Age Calculator by Date of Birth with Python. [online] Medium. Available at: https://ismailtasdelen.medium.com/current-age-calculator-by-date-of-birth-with-python-23c4b845cef4.
+
+pandas.pydata.org. (n.d.). pandas.DataFrame.sum — pandas 1.4.1 documentation. [online] Available at: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html.
+
+Zangiev, A. (2016). Python pandas check if dataframe is not empty. [online] Stack Overflow. Available at: https://stackoverflow.com/questions/36543606/python-pandas-check-if-dataframe-is-not-empty.
+
+
+
+
+
+
+
+
+
+
 
